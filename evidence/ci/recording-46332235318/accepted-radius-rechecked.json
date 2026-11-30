@@ -1,0 +1,35 @@
+{
+  "source_sha256": "847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5",
+  "study_sha256": "b9e969f97ac2979529368c1ec0b3e05704ec1866507ae7c0ccebe7692a49cf53",
+  "run_id": "2cafaf09eecdaba4c8f4e2d1c0fca45b60180df20a31ebf6a0d436e12f20d353",
+  "source_genes": 32738,
+  "source_barcodes": 2700,
+  "nonzeros": 2286884,
+  "total_umis": 6390631,
+  "retained_barcodes": 2638,
+  "excluded_barcodes": 62,
+  "selected_genes": 1000,
+  "pca_components": 20,
+  "cluster_sizes": [
+    1828,
+    606
+  ],
+  "noise": 204,
+  "trustworthiness_k15": 0.9699807442434469,
+  "cohort_csv": null,
+  "max_absolute_errors": {
+    "selected_log_means": 1.2434497875801753e-14,
+    "selected_sample_variances": 8.548717289613705e-14,
+    "pca_eigenvalues": 3.836930773104541e-13,
+    "pca_subspace": 1.4429776817870277e-13,
+    "scores_from_loadings": 2.5224267119483557e-13,
+    "explained_ratios": 2.220446049250313e-16,
+    "k_distance": 3.552713678800501e-15,
+    "trustworthiness": 0.0
+  },
+  "independence": "No garden imports: SciPy MatrixMarket reader, per-gene math.fsum moments, covariance eigendecomposition, dense pairwise distances and graph connected components; direct rank trustworthiness. t-SNE optimizer itself is not independently reimplemented.",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  }
+}

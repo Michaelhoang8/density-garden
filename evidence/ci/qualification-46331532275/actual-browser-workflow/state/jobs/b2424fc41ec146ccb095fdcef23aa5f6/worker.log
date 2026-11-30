@@ -1,0 +1,7 @@
+{"phase": "source", "state": "running"}
+{"phase": "qc", "state": "running"}
+{"phase": "features", "state": "running"}
+{"phase": "pca", "state": "running"}
+{"phase": "display", "state": "running"}
+{"phase": "finish", "state": "running"}
+{"phase": "complete", "state": "complete"}

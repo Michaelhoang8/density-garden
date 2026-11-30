@@ -1,0 +1,26 @@
+[
+  {
+    "phase": "source",
+    "seconds": 6.390830278999999
+  },
+  {
+    "phase": "qc",
+    "seconds": 0.09012760400000275
+  },
+  {
+    "phase": "features",
+    "seconds": 0.5269418560000076
+  },
+  {
+    "phase": "pca",
+    "seconds": 0.586859612000012
+  },
+  {
+    "phase": "display",
+    "seconds": 4.706033564999984
+  },
+  {
+    "phase": "finish",
+    "seconds": 4.339340670000013
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "platform": "linux",
+  "owner_was_killed": true,
+  "child_terminated": true,
+  "seconds_after_owner_kill": 0.0012285950000148205,
+  "scope": "Controlled sleeping child using the exact service parent-pipe guard. The separate service tests execute real analysis cancellation and QC failure. No physical machine-crash claim."
+}

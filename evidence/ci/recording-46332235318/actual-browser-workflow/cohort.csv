@@ -1,0 +1,2 @@
+run_id,source_row_1based,barcode,qc_pass,exclusion_reasons,total_umis,detected_genes,mitochondrial_percent,cluster,core,gene_id,gene_symbol,gene_umis,gene_log1p_per_10000
+2cefa5d02b176ec40a1f98e546867ddddb45174f35837a880cbb8f5b34648f1a,1,AAACATACAACCAC-1,True,,2421,781,3.0152829409334987,0,True,ENSG00000156738,MS4A1,0,0.0

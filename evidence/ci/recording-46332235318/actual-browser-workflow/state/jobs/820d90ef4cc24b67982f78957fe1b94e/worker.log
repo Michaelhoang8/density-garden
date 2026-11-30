@@ -1,0 +1,33 @@
+{"phase": "source", "state": "running"}
+{"phase": "qc", "state": "running"}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/density-garden/density-garden/garden/cli.py", line 317, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/density-garden/density-garden/garden/cli.py", line 289, in main
+    run(
+    ~~~^
+        args.output,
+        ^^^^^^^^^^^^
+        config,
+        ^^^^^^^
+        args.scratch or args.output.parent / (args.output.name + "-scratch"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/work/density-garden/density-garden/garden/cli.py", line 264, in run
+    step()
+    ~~~~^^
+  File "/home/runner/work/density-garden/density-garden/garden/cli.py", line 244, in <lambda>
+    lambda: qc_stage(directories["source"], directories["qc"], config),
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/density-garden/density-garden/garden/cli.py", line 67, in qc_stage
+    write_json(output / "qc.json", analysis.quality(counts, payload["genes"], config))
+                                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/density-garden/density-garden/garden/analysis.py", line 35, in quality
+    raise ValueError(
+        "Fewer than 100 barcodes pass these QC settings; analysis was not published"
+    )
+ValueError: Fewer than 100 barcodes pass these QC settings; analysis was not published

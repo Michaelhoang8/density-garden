@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "boot verified study with full plot and local font",
+    "barcode trace, gene selection and independently reconciled native downloads",
+    "actual radius analysis, idempotent retry and reload",
+    "failed QC preserves the previous accepted plot",
+    "legacy worker executes the ambiguous-border fixture",
+    "390px plot and expanded controls have no document overflow"
+  ],
+  "page_errors": []
+}

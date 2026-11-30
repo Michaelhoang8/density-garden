@@ -1,0 +1,43 @@
+{
+  "source_sha256": "847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5",
+  "study_sha256": "d59fcc500a49edc29215c267ac4b16f209cb6765188c40b1bc696d382cfd9c20",
+  "run_id": "2cefa5d02b176ec40a1f98e546867ddddb45174f35837a880cbb8f5b34648f1a",
+  "source_genes": 32738,
+  "source_barcodes": 2700,
+  "nonzeros": 2286884,
+  "total_umis": 6390631,
+  "retained_barcodes": 2638,
+  "excluded_barcodes": 62,
+  "selected_genes": 1000,
+  "pca_components": 20,
+  "cluster_sizes": [
+    1198,
+    526,
+    301,
+    49
+  ],
+  "noise": 564,
+  "trustworthiness_k15": 0.9699807442434469,
+  "cohort_csv": {
+    "rows": 1,
+    "sha256": "c041821e51f342d105506f057dfba8943b06bb08fc84796dd55424ecc1df9e81",
+    "source_indices_zero_based": [
+      0
+    ]
+  },
+  "max_absolute_errors": {
+    "selected_log_means": 1.2434497875801753e-14,
+    "selected_sample_variances": 8.548717289613705e-14,
+    "pca_eigenvalues": 4.121147867408581e-13,
+    "pca_subspace": 1.405264793419292e-13,
+    "scores_from_loadings": 2.5224267119483557e-13,
+    "explained_ratios": 2.498001805406602e-16,
+    "k_distance": 3.552713678800501e-15,
+    "trustworthiness": 0.0
+  },
+  "independence": "No garden imports: SciPy MatrixMarket reader, per-gene math.fsum moments, covariance eigendecomposition, dense pairwise distances and graph connected components; direct rank trustworthiness. t-SNE optimizer itself is not independently reimplemented.",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  }
+}

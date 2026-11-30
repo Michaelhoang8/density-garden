@@ -4,6 +4,8 @@ A single-cell count workflow and inspection tool built around the original **10x
 
 ![PBMC3k exploration](docs/screenshots/overview.jpg)
 
+[Watch the actual browser workflow](evidence/ci/recording-46332235318/actual-browser-workflow/workflow.mp4) · [Hosted results, screenshots and recording provenance](docs/CI.md)
+
 The main view is an open plotting canvas with a collapsible analysis pane. t-SNE and PCA views are linked to gene expression, source rows and excluded cells. **DBSCAN runs in the declared PCA feature space, never on t-SNE coordinates.** Clusters are unannotated density components, not predicted cell types.
 
 ## Data and result

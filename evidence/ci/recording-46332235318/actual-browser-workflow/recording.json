@@ -1,0 +1,62 @@
+{
+  "scope": "Actual automated Chromium workflow. MP4 is a viewing transcode of original WebM without editing, same dimensions and duration. Not manual development.",
+  "source": {
+    "path": "video/d6e81fd8b80ef6fce99d697d680dd616.webm",
+    "sha256": "04096cf439984493c5ca508a01c829204f2fa43acc4ef5a9f5b244404b553836",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "width": 1440,
+          "height": 1000,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "32.040000"
+      }
+    }
+  },
+  "mp4": {
+    "path": "workflow.mp4",
+    "sha256": "1dadab1d0344431cfc57a16038705f1d7d224d03d62341c5b9ecec7d8fab5efd",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1440,
+          "height": 1000,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "32.040000"
+      }
+    }
+  },
+  "command": [
+    "C:\\Users\\monst\\Desktop\\ffmpeg-2024-01-04-git-33698ef891-full_build\\bin\\ffmpeg.exe",
+    "-y",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\density-garden\\evidence\\ci\\recording-46332235318\\actual-browser-workflow\\video\\d6e81fd8b80ef6fce99d697d680dd616.webm",
+    "-c:v",
+    "libx264",
+    "-crf",
+    "23",
+    "-preset",
+    "medium",
+    "-threads",
+    "1",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
+    "-an",
+    "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\density-garden\\evidence\\ci\\recording-46332235318\\actual-browser-workflow\\workflow.mp4"
+  ]
+}
