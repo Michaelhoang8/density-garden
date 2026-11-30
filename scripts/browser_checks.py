@@ -1,7 +1,6 @@
 """Hosted Chromium workflow; local screenshots are captured separately by root CUA."""
 
 import json
-import re
 import socket
 import subprocess
 import sys
@@ -79,7 +78,7 @@ def main():
                 page.get_by_label("Gene symbol or Ensembl ID").fill("MS4A1")
                 page.get_by_role("button", name="Find gene", exact=True).click()
                 page.locator("#gene-results").get_by_role(
-                    "button", name=re.compile("^MS4A1")
+                    "button", name="MS4A1 ENSG00000156738", exact=True
                 ).click()
                 expect(page.locator("#color-by")).to_have_value("expression")
                 with page.expect_download() as download:

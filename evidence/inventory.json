@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-11-30T00:42:46.738794+00:00",
+  "recorded_at": "2026-11-30T00:48:46.398134+00:00",
   "hash_policy": "Exact current bytes; raw sources, licences, fonts and native browser downloads use byte-preserving Git attributes. Authored source is LF. This inventory excludes only itself and Git-ignored files.",
   "read_only_inventory_command": "git ls-files -co --exclude-standard -z",
   "local_markdown_links_checked": true,
@@ -97,7 +97,7 @@
       "bytes": 62665
     },
     "docs/screenshots/manifest.json": {
-      "sha256": "47440aaac30d6db8ba8b79d12bb4e63afa5ec0916c54feac539836a715f8b6b4",
+      "sha256": "0147375aff9fcbd5c7452f8bf985940d7565062c2a1f3787ad60c339f9815a04",
       "bytes": 5505
     },
     "docs/screenshots/mobile.jpg": {
@@ -157,8 +157,8 @@
       "bytes": 1337
     },
     "evidence/local-checks.json": {
-      "sha256": "fad4fd856ef713b9a1dd71405589b156dfd45494d3a97655d81b8c5525662097",
-      "bytes": 12703
+      "sha256": "39705b4b1b85d15bc3f355df0eabaab3d33bac8867988272a17481bfc54e8522",
+      "bytes": 14034
     },
     "evidence/nextflow-cold.tsv": {
       "sha256": "5ad822af35edff17c67631b12fea6948e17168ffd448f2b4dbf200d7dcb7e3f0",
@@ -261,8 +261,8 @@
       "bytes": 1109
     },
     "scripts/browser_checks.py": {
-      "sha256": "eaafa38418c41bf91efdedb7536490a5dd4eac64f5fea0bf91c7b643b2047338",
-      "bytes": 8852
+      "sha256": "276b55bc6486277459af53e431728d6a431feefc77132650ffdfc6947258c7bb",
+      "bytes": 8857
     },
     "scripts/check_owner_loss.py": {
       "sha256": "9112338c1ecec5d34579043060996f9ae96b2e6a2204734b12ccabb0fde5ccb6",

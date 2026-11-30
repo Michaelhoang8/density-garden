@@ -122,7 +122,7 @@
     "garden/stages.py": "b7248435c56ab4feb92d7d08abc886a8fd63740b08489a77895f029ee0cef855",
     "scripts/acquire.py": "5add07769fa665e62b4c8e69abc83070112138752fcd6aa352cb1b587083ecda",
     "scripts/bootstrap_nextflow.py": "ee3a806fe096296be5b82fb7ad39a49ab98466bb64096e84109d9b5b3e61416f",
-    "scripts/browser_checks.py": "eaafa38418c41bf91efdedb7536490a5dd4eac64f5fea0bf91c7b643b2047338",
+    "scripts/browser_checks.py": "276b55bc6486277459af53e431728d6a431feefc77132650ffdfc6947258c7bb",
     "scripts/check_owner_loss.py": "9112338c1ecec5d34579043060996f9ae96b2e6a2204734b12ccabb0fde5ccb6",
     "scripts/finalize_evidence.py": "92e779b0b85ab3aaa985f2d7c747268c80814c8a536bbeb56af8dc6eff84e43e",
     "scripts/nextflow_checks.py": "a0d38e08228a13e094a92b7a0e90d6e49c1e9d85c24fc1f21c2ddfbd1fcc0aaf",
@@ -149,5 +149,34 @@
     "package.json": "5b96aa222822c52afc11cdf34ddcc8d09e7b64fc459e52f7494b3f3d06908c80",
     "package-lock.json": "9cea305122c072bf04fb7ad16a7ee99c78e8dfada0f690bc4fece41b3d7dc089"
   },
-  "scope": "Executed host checks. Actual Nextflow qualification and root browser workflows have separate evidence records; this runner does not claim to execute them."
+  "scope": "Executed host checks. Actual Nextflow qualification and root browser workflows have separate evidence records; this runner does not claim to execute them.",
+  "followups": [
+    {
+      "at": "2026-11-30T00:48:46.275081+00:00",
+      "path": "scripts/browser_checks.py",
+      "previous_sha256": "eaafa38418c41bf91efdedb7536490a5dd4eac64f5fea0bf91c7b643b2047338",
+      "current_sha256": "276b55bc6486277459af53e431728d6a431feefc77132650ffdfc6947258c7bb",
+      "reason": "Hosted run46330753638 exposed MS4A1 prefix selector matching seven genes. Exact accessible name plus Ensembl ID replaces the prefix; no application or analysis code changed.",
+      "executed_commands": [
+        [
+          "C:/Projects/The Great Wall/outputs/standalone-apps/auth-watch/.runtime/python-tools/bin/ruff.exe",
+          "check",
+          "scripts/browser_checks.py"
+        ],
+        [
+          "C:/Projects/The Great Wall/outputs/standalone-apps/auth-watch/.runtime/python-tools/bin/ruff.exe",
+          "format",
+          "--check",
+          "scripts/browser_checks.py"
+        ],
+        [
+          "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\density-garden\\.runtime\\venv\\Scripts\\python.exe",
+          "-m",
+          "py_compile",
+          "scripts/browser_checks.py"
+        ]
+      ],
+      "scope": "Only focused Python lint/format/compile rerun locally; original numerical tests remain the earlier executed result. Actual browser retry is hosted by root."
+    }
+  ]
 }
