@@ -1,0 +1,152 @@
+{
+  "recorded_at": "2026-11-30T00:42:46.659799+00:00",
+  "capture": "Actual running local app, root CUA browser session; original JPEG bytes retained. No render mockups or generated plots substituted for screenshots.",
+  "desktop_client_width": 1265,
+  "mobile_client_and_scroll_width": 375,
+  "notes": "Desktop images include full-page captures and viewport dialogs; their byte dimensions above are authoritative. All final images follow the canonical receipt correction. Main and legacy local fonts were loaded. Root reported no console errors/warnings.",
+  "images": [
+    {
+      "path": "docs/screenshots/overview.jpg",
+      "sha256": "2218ef9782e245f3f46af3b86c9233f3f50b93f14455b35858492abd3400fc3c",
+      "bytes": 138887,
+      "width": 1265,
+      "height": 1170,
+      "captured_file_mtime_utc": "2026-11-30T00:36:32.572012+00:00",
+      "meaning": "Open canvas with accepted PBMC3k study; analysis pane collapsed.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "path": "docs/screenshots/gene-expression.jpg",
+      "sha256": "65d327030517ec7c0d5411ec4adec2a03d03059e4f8aaa2f544b12e3583c6119",
+      "bytes": 110929,
+      "width": 1265,
+      "height": 1166,
+      "captured_file_mtime_utc": "2026-11-30T00:36:39.928709+00:00",
+      "meaning": "Original gene expression linked to the accepted study and source barcode.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "path": "docs/screenshots/cell-trace.jpg",
+      "sha256": "909b53402f464049ba1c49fd0ac09c6c2077884982daea7b408bd6964699aff4",
+      "bytes": 111458,
+      "width": 1265,
+      "height": 1166,
+      "captured_file_mtime_utc": "2026-11-30T00:37:01.009275+00:00",
+      "meaning": "Barcode, UMI counts, detected genes, mitochondrial fraction and PCA density membership.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "path": "docs/screenshots/quality-control.jpg",
+      "sha256": "14007adaed0f182bb60b46117ddb768fba38e534fc4417f53e809c940ef569e9",
+      "bytes": 123109,
+      "width": 1265,
+      "height": 1255,
+      "captured_file_mtime_utc": "2026-11-30T00:35:55.066553+00:00",
+      "meaning": "Declared QC boundaries and the actual mitochondrial exclusion cohort.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "path": "docs/screenshots/analysis.jpg",
+      "sha256": "de8c847ef1f4add03a1d88a28da22ed80e272d310f36c9313523af9ab7b117ca",
+      "bytes": 169250,
+      "width": 1265,
+      "height": 1190,
+      "captured_file_mtime_utc": "2026-11-30T00:35:14.698298+00:00",
+      "meaning": "Complete declared QC, feature and PCA-density settings.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "path": "docs/screenshots/source.jpg",
+      "sha256": "8c584124fa8609a71334e6d7a38fe732fc3f9fedaef444337e02c4c18f2febde",
+      "bytes": 94601,
+      "width": 1265,
+      "height": 712,
+      "captured_file_mtime_utc": "2026-11-30T00:37:01.326545+00:00",
+      "meaning": "Publisher attribution, source hash and explicit analytical scope.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "path": "docs/screenshots/features.jpg",
+      "sha256": "c478f37f4a9b20b601d349aeada04e08d4c8826a20a2ef32cfc6f5ffebadb10e",
+      "bytes": 61137,
+      "width": 1265,
+      "height": 712,
+      "captured_file_mtime_utc": "2026-11-30T00:35:55.659358+00:00",
+      "meaning": "Selected source genes, authored variance ranking and PCA loadings.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "path": "docs/screenshots/radius-result.jpg",
+      "sha256": "c5daf5de62b61da71d75201284f5b6b7f217e8c807ae00834b69f1c75b6fb974",
+      "bytes": 176320,
+      "width": 1265,
+      "height": 1236,
+      "captured_file_mtime_utc": "2026-11-30T00:35:45.670615+00:00",
+      "meaning": "Actual radius-8 run: 1,828/606-cell components and 204 noise cells.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "path": "docs/screenshots/cancellation.jpg",
+      "sha256": "e9cef78205bf96668381be8d5c62de421819e377d59d003850dbf213e8107026",
+      "bytes": 124751,
+      "width": 1265,
+      "height": 1255,
+      "captured_file_mtime_utc": "2026-11-30T00:37:37.476727+00:00",
+      "meaning": "Actual radius-9 cancellation with prior accepted baseline retained and draft settings separate.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "sha256": "4912927b3e015a62dde49858bf11209e77b4178445f31b90e7409d091c23265e",
+      "bytes": 39182,
+      "width": 375,
+      "height": 812,
+      "captured_file_mtime_utc": "2026-11-30T00:38:13.870377+00:00",
+      "meaning": "Pane-closed PCA view at a 390 by 844 viewport; no document horizontal overflow.",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "docs/screenshots/legacy.jpg",
+      "sha256": "7e71ab17be8187c8e1068dcfc30b8901ccdc0ad47f12d81c633d670c772fc487",
+      "bytes": 62665,
+      "width": 1265,
+      "height": 784,
+      "captured_file_mtime_utc": "2026-11-30T00:35:32.748540+00:00",
+      "meaning": "Preserved nine-point ambiguous-border example: two components, eight core points and one border.",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "platform": "win32",
+  "owner_was_killed": true,
+  "child_terminated": true,
+  "seconds_after_owner_kill": 0.021100300014950335,
+  "scope": "Controlled sleeping child using the exact service parent-pipe guard. The separate service tests execute real analysis cancellation and QC failure. No physical machine-crash claim."
+}

@@ -1,0 +1,126 @@
+{
+  "recorded_at": "2026-11-30T00:40:57.891109+00:00",
+  "capture_operator": "Root agent, actual local CUA browser",
+  "base_url": "http://127.0.0.1:8917",
+  "desktop": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "client_width": 1265,
+    "scroll_width": 1265
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "client_width": 375,
+    "scroll_width": 375,
+    "captured_view": "PCA, details pane closed",
+    "canvas": [
+      343,
+      480
+    ],
+    "additional_observation": "After capture, opened details pane fits 375px below the plot at top 1186.14px; viewport then restored."
+  },
+  "fonts": "Onest and Azeret Mono, locally bundled; root observed fonts loaded.",
+  "console": "Root reported no main or legacy console errors/warnings.",
+  "baseline_run_id": "2cefa5d02b176ec40a1f98e546867ddddb45174f35837a880cbb8f5b34648f1a",
+  "radius_8_run_id": "2cafaf09eecdaba4c8f4e2d1c0fca45b60180df20a31ebf6a0d436e12f20d353",
+  "actual_workflows": [
+    "Inspected open canvas; selected a cell and verified automatically opened details with matching barcode, plot selection and source trace.",
+    "Inspected original barcode AAACATACAACCAC-1 (source row 1): 2421 UMIs, 781 detected genes, 73 mitochondrial UMIs; MS4A1 has zero detected UMIs, explicitly not proof of biological absence.",
+    "Selected LYZ expression: 1595 retained cells with detected counts; source row 1 has 1 UMI and about 1.635208 log1p per 10000.",
+    "Submitted radius 8 through the actual UI; accepted study has 2638 retained cells, component sizes 1828/606 and 204 noise.",
+    "Used native UI downloads for the accepted radius study, all 606 cluster-2 rows and all 57 mitochondrial-fraction exclusions.",
+    "Selected baseline, submitted radius 9 and cancelled; terminal notice retains accepted studies and separates the radius-9 draft from selected baseline.",
+    "Legacy ambiguous-border example executes: 9 points, 2 clusters, 8 core, 1 border, no noise; Bridge has 3 neighbours and candidate components 1 and 2.",
+    "Checked mobile PCA canvas, absence of document overflow, and below-plot expanded details."
+  ],
+  "downloads": {
+    "browser-radius-study.json": {
+      "bytes": 1918390,
+      "sha256": "27a28b744b43e0bce27825e9a9ea1c81b3a6c8e549c56f7ed699afd28e2ed720"
+    },
+    "browser-cluster-2.csv": {
+      "bytes": 95205,
+      "sha256": "d502f858f7e7d03fce38668d77c5affe96d8e7a6f5bdc7d4428cedd9d719103b"
+    },
+    "browser-mito-exclusions.csv": {
+      "bytes": 10034,
+      "sha256": "81aeb2ba925bee2824051858f49beb5b4ae193772d6171721e07628513481d9f"
+    }
+  },
+  "export_reconciliation": "evidence/browser-export-verification.json independently checks original counts, complete named cohorts and semantic equality to exact immutable accepted storage. No SQLite database is used.",
+  "cancellation_observation": {
+    "observer": "Read-only API, filesystem and Windows process snapshot after root UI action",
+    "job": {
+      "error": "Analysis cancelled; accepted studies retained",
+      "id": "bd720239b4404521ba24605c2d438540",
+      "phase": "starting",
+      "run_id": "65c80b55d30f7ce5dc2b498361a017c471c84460b914d2483b09cee4f196ae56",
+      "seconds": 0.30866730003617704,
+      "state": "cancelled"
+    },
+    "submitted_settings": {
+      "min_genes": 200,
+      "max_genes": 2500,
+      "max_mito_percent": 5.0,
+      "variable_genes": 1000,
+      "components": 20,
+      "epsilon": 9.0,
+      "min_points": 15
+    },
+    "active_current_method_studies": [
+      {
+        "accepted": 2638,
+        "clusters": 4,
+        "noise": 564,
+        "run_id": "2cefa5d02b176ec40a1f98e546867ddddb45174f35837a880cbb8f5b34648f1a",
+        "settings": {
+          "components": 20,
+          "epsilon": 7.0,
+          "max_genes": 2500,
+          "max_mito_percent": 5.0,
+          "min_genes": 200,
+          "min_points": 15,
+          "variable_genes": 1000
+        }
+      },
+      {
+        "accepted": 2638,
+        "clusters": 2,
+        "noise": 204,
+        "run_id": "2cafaf09eecdaba4c8f4e2d1c0fca45b60180df20a31ebf6a0d436e12f20d353",
+        "settings": {
+          "components": 20,
+          "epsilon": 8.0,
+          "max_genes": 2500,
+          "max_mito_percent": 5.0,
+          "min_genes": 200,
+          "min_points": 15,
+          "variable_genes": 1000
+        }
+      }
+    ],
+    "matching_live_child_pids": [],
+    "staging_output_and_stage_directory_absent": true,
+    "settings_sha256": "13680f5a6188b96f025d928f78f2199cae81f35c849b7153e510cc11ac86365e",
+    "worker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_sha256_lf": {
+    "web/main.js": "05bfe4537559f19705eabeaad404807a4b415bbcb1297b1e08c5bd04ba6322f3",
+    "web/plot.js": "09b8e30b0f879eb73b0451d9f1ab471d75834d255a412360ea89575310ccf06a",
+    "web/index.html": "d5853e49a030983bd5a3698dc3c2682c107ef0670029359027f7d175dce1b277",
+    "web/style.css": "79dd12065496e7e75ea7617ea6e36702c7781946c9d49aebed747af3b9bf5712",
+    "web/legacy-theme.css": "825b3e00455b94ec027a8b805a69ebad3d4335e7898a50ca173c8655f76e83fb",
+    "garden/server.py": "edb3e0f59d95d6306b611a74ad0f8ea58560f438b4cfc3ad545605faba6d61cf",
+    "garden/service.py": "1f797893071347dfa037147f82d748d859048ad438fdb92bc5f7c1f9cd717bd7"
+  },
+  "resolved_before_final_capture": [
+    "UTF-8 decoding issue in dynamic labels",
+    "Byte-based stage dependency links that failed on downloaded JSON key ordering; canonical schema-2 receipt links now roundtrip and mutation tests pass."
+  ],
+  "limits": "Root exercised the UI; this record was assembled from its reported actions and independent read-only export/terminal-state checks. The controlled owner-loss drill and hosted browser automation are separate evidence. Final screenshots follow schema-2 correction; no mock media."
+}

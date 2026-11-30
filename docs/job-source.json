@@ -1,0 +1,20 @@
+{
+  "employer": "Michael Smith Genome Sciences Centre / Provincial Health Services Authority",
+  "title": "Computational Biologist - Software Development",
+  "url": "https://www.bcgsc.ca/careers/computational-biologist-software-development-3",
+  "reference": "CB_P01066_HSA205270_SoftDev_2026_10_06",
+  "application_reference": "205270",
+  "location": "Vancouver, British Columbia, Canada; hybrid",
+  "seniority": "Bachelor's degree and two years of recent related bioinformatics experience, or an accepted equivalent",
+  "checked_on": "2026-11-29",
+  "verification": "Full employer posting returned by primary-domain web search, crawled two weeks before review. Direct HTTP fetch returned 403. Current-open status is unverified; this is a recent role reference, not an assertion of a current vacancy.",
+  "date_evidence": "2026-10-06 appears inside the employer's reference. It is not independently asserted as the publication date.",
+  "duties_paraphrase": "Implement and maintain Python bioinformatics pipelines; test and review software; consider throughput and resource limits; document algorithms, validation and procedures; package tools and analysis results. The posting names workflow managers such as Nextflow.",
+  "project_mapping": [
+    "Strict source ingestion and documented quality-control exclusions",
+    "Actual Nextflow process execution and cache/recovery checks",
+    "Independent numerical reconciliation and adversarial input tests",
+    "Versioned analysis artifacts and a review interface tied to exact source barcodes"
+  ],
+  "limits": "This single-donor educational analysis does not demonstrate production clinical operations, distributed scale, sequencing alignment, or employer experience. No application or employer contact was made."
+}

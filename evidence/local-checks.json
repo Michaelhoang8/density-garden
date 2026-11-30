@@ -1,0 +1,153 @@
+{
+  "recorded_at": "2026-11-30T00:42:34.735393+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.17",
+  "passed": true,
+  "checks": [
+    {
+      "name": "python-tests",
+      "command": [
+        "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\density-garden\\.runtime\\venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 25.793,
+      "transcript_sha256": "345ffbc354213adeb20530ab195f3029481c0ed5fa76484a7e5f0ef39e41fb1d",
+      "tail": "tage_inventory_are_rejected (test_analysis.StageReceiptTests.test_empty_subset_and_wrong_stage_inventory_are_rejected) ... ok\r\ntest_method_drift_rejects_completion (test_analysis.StageReceiptTests.test_method_drift_rejects_completion) ... ok\r\ntest_parent_mutation_mixed_method_and_settings_are_rejected (test_analysis.StageReceiptTests.test_parent_mutation_mixed_method_and_settings_are_rejected) ... ok\r\ntest_corrupted_numerical_and_provenance_claims_are_rejected (test_reference.IndependentReferenceTests.test_corrupted_numerical_and_provenance_claims_are_rejected) ... ok\r\ntest_download_sorted_key_roundtrip_preserves_receipt_links (test_reference.IndependentReferenceTests.test_download_sorted_key_roundtrip_preserves_receipt_links) ... ok\r\ntest_only_app_assets_are_exposed_and_head_has_no_body (test_server.StaticServerTests.test_only_app_assets_are_exposed_and_head_has_no_body) ... 127.0.0.1 - - [29/Nov/2026 18:42:10] \"GET / HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 18:42:10] \"GET /worker.js HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 18:42:10] \"GET /core.js HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 18:42:10] \"GET /.git/config HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 18:42:10] \"GET /../run.py HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 18:42:10] \"HEAD / HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 18:42:10] \"GET / HTTP/1.1\" 400 -\r\nok\r\ntest_manifest_corruption_and_method_binding (test_workbench.ArtifactTests.test_manifest_corruption_and_method_binding) ... ok\r\ntest_null_and_malformed_nested_file_manifests_are_value_errors (test_workbench.ArtifactTests.test_null_and_malformed_nested_file_manifests_are_value_errors) ... ok\r\ntest_absolute_body_deadline_against_drip (test_workbench.WorkbenchTests.test_absolute_body_deadline_against_drip) ... ok\r\ntest_gene_counts_and_csv_are_bound_to_source_rows (test_workbench.WorkbenchTests.test_gene_counts_and_csv_are_bound_to_source_rows) ... ok\r\ntest_http_head_static_legacy_and_download_contracts (test_workbench.WorkbenchTests.test_http_head_static_legacy_and_download_contracts) ... ok\r\ntest_http_json_host_origin_and_extreme_number_fail_closed (test_workbench.WorkbenchTests.test_http_json_host_origin_and_extreme_number_fail_closed) ... ok\r\ntest_idempotent_existing_analysis_and_real_cancel_reap (test_workbench.WorkbenchTests.test_idempotent_existing_analysis_and_real_cancel_reap) ... ok\r\ntest_real_quality_failure_keeps_accepted_study (test_workbench.WorkbenchTests.test_real_quality_failure_keeps_accepted_study) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 23 tests in 24.562s\r\n\r\nOK\r\n"
+    },
+    {
+      "name": "node-tests",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.CMD",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 0.912,
+      "transcript_sha256": "c5b8e8ddb1e52009be7c07a65103ca4a9765710d5172401eb05c5f4aa146cddb",
+      "tail": "\u2714 spatial buckets match an all-pairs component oracle on 300 random clouds (150.0392ms)\n\u2714 ambiguous border does not join two core components (0.4367ms)\n\u2714 reordering changes only ambiguous assignment and numeric cluster names (0.3741ms)\n\u2714 duplicate coordinates count as distinct observations and include self (0.1449ms)\n\u2714 radius boundary is inclusive and empty input is a valid empty garden (0.2037ms)\n\u2714 increasing radius cannot remove core points or create new noise (10.4321ms)\n\u2714 strict bounds reject invalid coordinates, identities, and shapes (0.3885ms)\n\u2714 plot domain handles coincident points without zero divisors (1.1181ms)\n\u2714 expression scale clamps and keeps zero distinct from detected counts (0.1913ms)\n\u2139 tests 9\n\u2139 suites 0\n\u2139 pass 9\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 253.8314\nnpm notice run density-garden@2.0.0 test\nnpm notice run node --test\n"
+    },
+    {
+      "name": "javascript-syntax",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.CMD",
+        "run",
+        "check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.626,
+      "transcript_sha256": "627668df4bedf862a6d49b72f3d626aad7ae01db8227cfafca300c4eebad5bec",
+      "tail": "npm notice run density-garden@2.0.0 check\nnpm notice run node --check core.js && node --check app.js && node --check worker.js && node --check web/main.js && node --check web/plot.js\n"
+    },
+    {
+      "name": "frontend-format",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.CMD",
+        "run",
+        "format:check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.762,
+      "transcript_sha256": "b74006fe9125079908f74bcbc2b958858d124aa8efb4bbb902b8f1707cfbe8e8",
+      "tail": "Checking formatting...\nAll matched files use Prettier code style!\nnpm notice run density-garden@2.0.0 format:check\nnpm notice run prettier --check web/main.js web/plot.js web/index.html web/style.css web/legacy-theme.css\n"
+    },
+    {
+      "name": "independent-reference",
+      "command": [
+        "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\density-garden\\.runtime\\venv\\Scripts\\python.exe",
+        "scripts/verify_reference.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.495,
+      "transcript_sha256": "fde52990878aa640e2e8746e9fcc59648fbb6dcdd6ed96f9f4e75f0c8ff17470",
+      "tail": "{\"source_sha256\": \"847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5\", \"study_sha256\": \"d1d49c27f24252a3a26539dc4227602fb7c41694debca37bb38d9541ea774cb9\", \"run_id\": \"2cefa5d02b176ec40a1f98e546867ddddb45174f35837a880cbb8f5b34648f1a\", \"source_genes\": 32738, \"source_barcodes\": 2700, \"nonzeros\": 2286884, \"total_umis\": 6390631, \"retained_barcodes\": 2638, \"excluded_barcodes\": 62, \"selected_genes\": 1000, \"pca_components\": 20, \"cluster_sizes\": [1198, 526, 301, 49], \"noise\": 564, \"trustworthiness_k15\": 0.9699807442434469, \"cohort_csv\": null, \"max_absolute_errors\": {\"selected_log_means\": 1.2434497875801753e-14, \"selected_sample_variances\": 8.548717289613705e-14, \"pca_eigenvalues\": 3.836930773104541e-13, \"pca_subspace\": 1.4429776817870277e-13, \"scores_from_loadings\": 2.5224267119483557e-13, \"explained_ratios\": 2.220446049250313e-16, \"k_distance\": 3.552713678800501e-15, \"trustworthiness\": 0.0}, \"independence\": \"No garden imports: SciPy MatrixMarket reader, per-gene math.fsum moments, covariance eigendecomposition, dense pairwise distances and graph connected components; direct rank trustworthiness. t-SNE optimizer itself is not independently reimplemented.\", \"versions\": {\"numpy\": \"2.3.5\", \"scipy\": \"1.16.3\"}}\r\n"
+    },
+    {
+      "name": "owner-loss",
+      "command": [
+        "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\density-garden\\.runtime\\venv\\Scripts\\python.exe",
+        "scripts/check_owner_loss.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.388,
+      "transcript_sha256": "8c5826fad1eedcb7c65032be1fe6b25e441a0779357ad3ff0a3decd4e9ed7c14",
+      "tail": "{\"passed\": true, \"platform\": \"win32\", \"owner_was_killed\": true, \"child_terminated\": true, \"seconds_after_owner_kill\": 0.021100300014950335, \"scope\": \"Controlled sleeping child using the exact service parent-pipe guard. The separate service tests execute real analysis cancellation and QC failure. No physical machine-crash claim.\"}\r\n"
+    },
+    {
+      "name": "python-lint",
+      "command": [
+        "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\auth-watch\\.runtime\\python-tools\\bin\\ruff.exe",
+        "check",
+        "garden",
+        "scripts",
+        "tests",
+        "serve.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.051,
+      "transcript_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "tail": "All checks passed!\n"
+    },
+    {
+      "name": "python-format",
+      "command": [
+        "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\auth-watch\\.runtime\\python-tools\\bin\\ruff.exe",
+        "format",
+        "--check",
+        "garden",
+        "scripts",
+        "tests",
+        "serve.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.026,
+      "transcript_sha256": "19c2e88957b1c3c58a4a7ed24fc196278e5a0541d48dc9f317a488583e59f74e",
+      "tail": "24 files already formatted\n"
+    }
+  ],
+  "source_sha256_lf": {
+    "garden/__init__.py": "bc0b3bba10bebb48d5b97ecc307968fcfd318fc4f1c840aec1665f7158f2b515",
+    "garden/analysis.py": "41ed82542e70fe2e280fef6edc354591c4a01e2b9d911c2937d7f4bdfa5ba812",
+    "garden/artifacts.py": "c0110d5b92a9295795255989e57018686a96d07be08ea159da657d1f9b902033",
+    "garden/cli.py": "bba2070d4dcaf98bf237597c3b73db28f68a83b24e327228774f91b1faa2c7ed",
+    "garden/clustering.py": "7e5ac3a34f056d7d766b33187457471aaa5f0be6a84dba4611e4146ee2d2cf81",
+    "garden/contract.py": "b254efb2ef59f9acac43855d7246cf5a9d3e3b6ac3299348ab33b57e1b49b98c",
+    "garden/server.py": "edb3e0f59d95d6306b611a74ad0f8ea58560f438b4cfc3ad545605faba6d61cf",
+    "garden/service.py": "1f797893071347dfa037147f82d748d859048ad438fdb92bc5f7c1f9cd717bd7",
+    "garden/source.py": "87f75da83bdbd3d22573242c1df507d0d5776347093b315c75e1852b9b8379e6",
+    "garden/stages.py": "b7248435c56ab4feb92d7d08abc886a8fd63740b08489a77895f029ee0cef855",
+    "scripts/acquire.py": "5add07769fa665e62b4c8e69abc83070112138752fcd6aa352cb1b587083ecda",
+    "scripts/bootstrap_nextflow.py": "ee3a806fe096296be5b82fb7ad39a49ab98466bb64096e84109d9b5b3e61416f",
+    "scripts/browser_checks.py": "eaafa38418c41bf91efdedb7536490a5dd4eac64f5fea0bf91c7b643b2047338",
+    "scripts/check_owner_loss.py": "9112338c1ecec5d34579043060996f9ae96b2e6a2204734b12ccabb0fde5ccb6",
+    "scripts/finalize_evidence.py": "92e779b0b85ab3aaa985f2d7c747268c80814c8a536bbeb56af8dc6eff84e43e",
+    "scripts/nextflow_checks.py": "a0d38e08228a13e094a92b7a0e90d6e49c1e9d85c24fc1f21c2ddfbd1fcc0aaf",
+    "scripts/validate.py": "6c5f492e4be63413dfa8158b87c78dc9e38703581d91aa92c984e9d793d79a82",
+    "scripts/verify_browser.py": "ae3ba1ce7937544bad53ad1f92bf375f40c8297b0236413096cec411cc091595",
+    "scripts/verify_reference.py": "1d56fd4fb7b50856f362124b88946573918e87b256e0b53898b1020a75ffb931",
+    "tests/core.test.js": "193e03922edc6a6e80e9e50647bc2ca19d99722da28b326018a4e48f8df54b94",
+    "tests/plot.test.js": "338384c82cfb1286f823b390623557c6738cb0b9b6b8f99de5231db8a7e846e5",
+    "tests/test_analysis.py": "9a61e422ef806d830268fb76fefae783e5ff69090005916c1388da21ec16442c",
+    "tests/test_reference.py": "08c799778b398388fdcfb23377e3a12cf1511c9de36f60c3818d49c0345ec2ca",
+    "tests/test_server.py": "698fb26fbfce5370f2870449a9c479207907ca793eb08e98b1f3e47e07b33aa1",
+    "tests/test_workbench.py": "bb8991bb1390b417efadb19c4169d4133b75dbb5bd78ec6acf7ed08e388f17a3",
+    "web/index.html": "d5853e49a030983bd5a3698dc3c2682c107ef0670029359027f7d175dce1b277",
+    "web/legacy-theme.css": "825b3e00455b94ec027a8b805a69ebad3d4335e7898a50ca173c8655f76e83fb",
+    "web/main.js": "05bfe4537559f19705eabeaad404807a4b415bbcb1297b1e08c5bd04ba6322f3",
+    "web/plot.js": "09b8e30b0f879eb73b0451d9f1ab471d75834d255a412360ea89575310ccf06a",
+    "web/style.css": "79dd12065496e7e75ea7617ea6e36702c7781946c9d49aebed747af3b9bf5712",
+    "serve.py": "104320ad502b77f9adf2c9c2ebecfe59fbf72db8346f24295664a37435b21328",
+    "run.py": "4c161c1ed722c382ab49161968ae4a789a825c0dacdd083e5fd6f9ccbbb8027a",
+    "core.js": "7b427674cb626bbcbfdcd96c036ebb4ab4f328f1a365a1e61d9667710903c755",
+    "app.js": "df1530920c3ae2c251245a8087ddd0f92d67a289e34ea76e509f5e6efc490e23",
+    "worker.js": "a00f53211de3792009cc757d9eaebaf703b5bf7ea5af2fde22477116f03e4e5a",
+    "requirements.txt": "1f7f8812b30d8c40e0a7cd2fb9f36a79a9ad37a582b626f122c3019181aee73c",
+    "package.json": "5b96aa222822c52afc11cdf34ddcc8d09e7b64fc459e52f7494b3f3d06908c80",
+    "package-lock.json": "9cea305122c072bf04fb7ad16a7ee99c78e8dfada0f690bc4fece41b3d7dc089"
+  },
+  "scope": "Executed host checks. Actual Nextflow qualification and root browser workflows have separate evidence records; this runner does not claim to execute them."
+}

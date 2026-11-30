@@ -1,0 +1,26 @@
+[
+  {
+    "file": "onest.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/onest/Onest%5Bwght%5D.ttf",
+    "bytes": 193056,
+    "sha256": "966c5c29b4755da84b6854d5c21dd4eaa2420225d0e9874de602de176d4a9f31"
+  },
+  {
+    "file": "Onest-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/onest/OFL.txt",
+    "bytes": 4384,
+    "sha256": "071195d8806e226faeee60259c28ca67b458227af5195a73f5cfcab06e3003bc"
+  },
+  {
+    "file": "azeret-mono.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/azeretmono/AzeretMono%5Bwght%5D.ttf",
+    "bytes": 106092,
+    "sha256": "f13962c26c1baa864aff7768364001f9bca6e506f41b9a3037c0d6a31e2ca736"
+  },
+  {
+    "file": "Azeret-Mono-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/azeretmono/OFL.txt",
+    "bytes": 4383,
+    "sha256": "2a0fd31798d131b38a9fe730a260bc9a1d85452e36cdf79e5fcaf937bf4d9f86"
+  }
+]

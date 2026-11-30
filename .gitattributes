@@ -1,0 +1,7 @@
+* text=auto eol=lf
+sources/** -text
+web/fonts/** -text
+docs/screenshots/** -text
+evidence/browser-* -text
+sources/pbmc3k/CC-BY-4.0.txt -text -whitespace
+web/fonts/*OFL.txt -text -whitespace

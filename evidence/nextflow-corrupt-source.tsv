@@ -1,0 +1,2 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+1	e4/d4a3a4	41	COUNTS	FAILED	1	2026-11-30 00:29:24.433	1s	945ms	-	-	-	-	-

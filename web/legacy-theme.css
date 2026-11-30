@@ -1,0 +1,113 @@
+@font-face {
+  font-family: Onest;
+  src: url("/fonts/onest.ttf") format("truetype");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "Azeret Mono";
+  src: url("/fonts/azeret-mono.ttf") format("truetype");
+  font-weight: 100 900;
+}
+:root {
+  color-scheme: dark;
+  --bg: #111016;
+  --surface: #1c1a23;
+  --ink: #f1edf8;
+  --muted: #c1b8cd;
+  --border: #51485e;
+  --accent: #bca6ff;
+  --panel: #1c1a23;
+  --line: #51485e;
+}
+html,
+body {
+  background: #111016 !important;
+  color: #f1edf8 !important;
+  font-family: Onest, sans-serif !important;
+}
+h1,
+h2,
+h3,
+button,
+input,
+select,
+textarea {
+  font-family: Onest, sans-serif !important;
+}
+p,
+label,
+button,
+input,
+select,
+textarea,
+summary {
+  font-size: 14px;
+}
+header,
+footer,
+aside,
+section,
+article,
+.card,
+.panel,
+.toolbar {
+  background-color: #1c1a23 !important;
+  color: #f1edf8 !important;
+  border-color: #51485e !important;
+}
+input,
+select,
+textarea {
+  background: #111016 !important;
+  color: #f1edf8 !important;
+  border-color: #655974 !important;
+}
+button {
+  background: #342b43 !important;
+  color: #f1edf8 !important;
+  border-color: #655974 !important;
+}
+a {
+  color: #d2bdff !important;
+}
+small,
+.muted,
+.eyebrow,
+.hint,
+.subtitle {
+  color: #c1b8cd !important;
+}
+svg text {
+  fill: #e5ddf0;
+}
+code,
+pre {
+  font-family: "Azeret Mono", monospace;
+  color: #e5ddf0;
+}
+
+body {
+  font-size: 16px !important;
+}
+.control-panel,
+dialog {
+  background: #1c1a23 !important;
+  color: #f1edf8 !important;
+  border-color: #51485e !important;
+}
+#summary b,
+#inspection h2 {
+  color: #e2d4fb !important;
+  font-family: "Azeret Mono", monospace !important;
+}
+.legend,
+.hint,
+.eyebrow,
+#summary p,
+#inspection p,
+aside summary {
+  font-size: 12px !important;
+}
+.control-panel h2 {
+  font-size: 14px !important;
+}

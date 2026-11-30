@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!.runtime
+.runtime/*
+!.runtime/tools
+.runtime/tools/*
+!.runtime/tools/nextflow

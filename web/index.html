@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Density Garden — PBMC3k</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="/">Density Garden<span>PBMC3k</span></a>
+      <nav aria-label="Workspace">
+        <button id="source-open">Source & method</button
+        ><a href="/legacy/">DBSCAN sandbox</a>
+      </nav>
+    </header>
+    <div id="notice" role="status" class="notice" hidden></div>
+    <main class="workspace details-closed" id="workspace">
+      <section class="visual" aria-label="Single-cell exploration">
+        <div class="plot-top">
+          <div>
+            <p class="eyebrow">10x Genomics / human PBMCs / 2016</p>
+            <h1 id="plot-title">Single-cell expression</h1>
+          </div>
+          <div id="view-tabs" class="segmented" aria-label="Plot view">
+            <button data-view="tsne" aria-pressed="true">t-SNE</button
+            ><button data-view="pca" aria-pressed="false">PCA</button
+            ><button data-view="qc" aria-pressed="false">QC</button>
+          </div>
+        </div>
+        <div class="plot-meta">
+          <span id="population">Loading verified study…</span
+          ><button
+            id="details-toggle"
+            aria-expanded="false"
+            aria-controls="inspector"
+          >
+            Analysis & cell details</button
+          ><button id="select-area" aria-pressed="false" disabled>
+            Select area</button
+          ><button id="clear-selection" disabled>Clear selection</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas
+            id="scatter"
+            aria-label="Cell scatter plot. Click a cell or use Select area. The barcode search provides a keyboard alternative."
+          ></canvas>
+          <div id="tooltip" class="tooltip" hidden></div>
+          <div id="plot-caption" class="plot-caption">
+            t-SNE coordinates · display only
+          </div>
+          <div id="axis-x" class="axis-x"></div>
+          <div id="axis-y" class="axis-y"></div>
+        </div>
+        <div
+          id="legend"
+          class="legend"
+          aria-label="Select cluster cohort"
+        ></div>
+        <div class="expression-controls">
+          <div>
+            <label for="color-by">Color</label
+            ><select id="color-by" disabled>
+              <option value="cluster">PCA density cluster</option>
+              <option value="expression">Gene expression</option>
+              <option value="mito">Mitochondrial fraction</option>
+              <option value="library">Library size</option>
+            </select>
+          </div>
+          <div class="gene-control">
+            <label for="gene-query">Gene symbol or Ensembl ID</label>
+            <form id="gene-form">
+              <input
+                id="gene-query"
+                value="MS4A1"
+                autocomplete="off"
+                disabled
+              /><button type="submit" disabled>Find gene</button>
+            </form>
+            <div id="gene-results" class="gene-results" hidden></div>
+          </div>
+          <div id="gene-summary" class="gene-summary">
+            Raw UMI and log-normalized values
+          </div>
+        </div>
+      </section>
+      <aside
+        id="inspector"
+        class="inspector"
+        aria-label="Analysis and cell details"
+      >
+        <div class="inspector-head">
+          <span class="eyebrow">Accepted study</span
+          ><select
+            id="study-select"
+            aria-label="Accepted study"
+            disabled
+          ></select
+          ><a id="download-study" class="text-link" download
+            >Download study JSON</a
+          >
+        </div>
+        <div class="inspector-tabs">
+          <button data-panel="analysis" aria-pressed="true">Analysis</button
+          ><button data-panel="cell" aria-pressed="false">Cell trace</button>
+        </div>
+        <section id="analysis-panel">
+          <div class="section-heading">
+            <h2>Quality control</h2>
+            <span id="qc-summary"></span>
+          </div>
+          <form id="settings-form">
+            <div class="paired">
+              <label
+                >Minimum genes<input
+                  name="min_genes"
+                  type="number"
+                  min="0"
+                  max="1500"
+                  step="1"
+                  value="200"
+                  required
+                  disabled /></label
+              ><label
+                >Maximum genes<input
+                  name="max_genes"
+                  type="number"
+                  min="500"
+                  max="10000"
+                  step="1"
+                  value="2500"
+                  required
+                  disabled
+              /></label>
+            </div>
+            <label
+              >Maximum mitochondrial fraction <span>% of all UMIs</span
+              ><input
+                name="max_mito_percent"
+                type="number"
+                min="0"
+                max="100"
+                step="0.1"
+                value="5"
+                required
+                disabled
+            /></label>
+            <div id="exclusions" class="exclusions"></div>
+            <div class="section-heading">
+              <h2>Feature space</h2>
+              <button id="features-open" type="button">Inspect genes</button>
+            </div>
+            <div class="paired">
+              <label
+                >Variable genes<select name="variable_genes" disabled>
+                  <option>500</option>
+                  <option selected>1000</option>
+                  <option>1500</option>
+                </select></label
+              ><label
+                >Principal components<select name="components" disabled>
+                  <option>10</option>
+                  <option selected>20</option>
+                  <option>30</option>
+                </select></label
+              >
+            </div>
+            <p id="variance-note" class="small"></p>
+            <div class="section-heading">
+              <h2>Density clustering</h2>
+              <span>In PCA space</span>
+            </div>
+            <div class="paired">
+              <label
+                >Radius ε<input
+                  name="epsilon"
+                  type="number"
+                  min="0.1"
+                  max="100"
+                  step="0.1"
+                  value="7"
+                  required
+                  disabled /></label
+              ><label
+                >Minimum points<input
+                  name="min_points"
+                  type="number"
+                  min="2"
+                  max="100"
+                  step="1"
+                  value="15"
+                  required
+                  disabled
+              /></label>
+            </div>
+            <p class="small">
+              Inclusive radius, including the cell itself. Clusters are
+              unannotated density components.
+            </p>
+            <div id="draft-state" class="draft-state">Accepted parameters</div>
+            <button id="run-analysis" class="primary" type="submit" disabled>
+              Run analysis</button
+            ><button id="cancel-analysis" type="button" hidden>
+              Cancel analysis
+            </button>
+          </form>
+          <div id="progress" hidden>
+            <ol>
+              <li data-phase="source">Verify counts</li>
+              <li data-phase="qc">QC</li>
+              <li data-phase="features">Normalize & select</li>
+              <li data-phase="pca">PCA</li>
+              <li data-phase="display">t-SNE</li>
+              <li data-phase="finish">Density & receipt</li>
+            </ol>
+            <p id="progress-text"></p>
+          </div>
+          <details class="sensitivity">
+            <summary>Radius sensitivity</summary>
+            <table>
+              <thead>
+                <tr>
+                  <th>Radius</th>
+                  <th>Clusters</th>
+                  <th>Noise</th>
+                </tr>
+              </thead>
+              <tbody id="sensitivity-rows"></tbody>
+            </table>
+          </details>
+        </section>
+        <section id="cell-panel" hidden>
+          <form id="barcode-form">
+            <label for="barcode-query">Source barcode or row number</label>
+            <div class="inline">
+              <input id="barcode-query" placeholder="AAACATACAACCAC-1" /><button
+                type="submit"
+              >
+                Find
+              </button>
+            </div>
+          </form>
+          <div id="cell-detail" class="cell-detail">
+            <h2>Select a cell</h2>
+            <p>Choose a point or enter a source barcode.</p>
+          </div>
+        </section>
+        <section class="cohort">
+          <div class="section-heading">
+            <h2>Selected cohort</h2>
+            <strong id="selected-count">0</strong>
+          </div>
+          <p id="cohort-detail" class="small">
+            Select points, a cluster, or a QC exclusion.
+          </p>
+          <button id="export-cohort" disabled>Export cohort CSV</button>
+        </section>
+      </aside>
+    </main>
+    <dialog id="source-dialog" aria-labelledby="source-dialog-title">
+      <div class="dialog-head">
+        <h2 id="source-dialog-title">Source & method</h2>
+        <button data-close="source-dialog" aria-label="Close source and method">
+          Close
+        </button>
+      </div>
+      <div id="source-content"></div>
+    </dialog>
+    <dialog id="features-dialog" aria-labelledby="features-dialog-title">
+      <div class="dialog-head">
+        <h2 id="features-dialog-title">Selected variable genes</h2>
+        <button data-close="features-dialog">Close</button>
+      </div>
+      <p class="small">
+        Ordered by sample variance of log-normalized expression. Not biological
+        markers or cell-type annotations.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Gene</th>
+              <th>Ensembl ID</th>
+              <th>Log variance</th>
+              <th>PC1 loading</th>
+            </tr>
+          </thead>
+          <tbody id="feature-rows"></tbody>
+        </table>
+      </div>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

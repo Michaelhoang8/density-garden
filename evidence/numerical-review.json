@@ -1,0 +1,102 @@
+{
+  "reviewed_utc": "2026-11-30T00:36:23.340715+00:00",
+  "status": "passed within stated scope",
+  "reviewer": "Independent detection/media agent",
+  "source_review": [
+    "Positive unique sparse coordinates support detected-gene counts; inclusive QC and all-gene normalization match declaration.",
+    "Sample-variance ranking, train-independent exploratory scaling/clip/recenter, fullSVD and core-only DBSCAN component/border rules match documentation.",
+    "Display t-SNE is separate from clustering and biological inference.",
+    "Stage receipts now pin entry implementation, exact parent/artifact inventories, dependency chain and used settings, with drift checks before publication."
+  ],
+  "resolved_findings": [
+    {
+      "finding": "Completion-only implementation hashes could relabel earlier stage outputs after source edits.",
+      "resolution": "Entry-bound stage receipts and parent/settings/method chain checks now reject mixed/changed stages."
+    },
+    {
+      "finding": "Empty/subset parent artifact inventory could leave actual consumed files unchecked.",
+      "resolution": "Named stage and exact expected artifact/parent sets are required; completion inventory is also exact."
+    },
+    {
+      "finding": "Small helper fixtures with min_points > n incorrectly labeled nth distance as kth distance.",
+      "resolution": "k_distances now reports null when the requested neighbor does not exist; production QC bounds already avoided this case."
+    }
+  ],
+  "execution": {
+    "command": ".runtime/venv/Scripts/python.exe scripts/verify_reference.py --output .runtime/peer-oracle.json",
+    "exit_code": 0,
+    "method": "Reviewer independently executed the repository author\u2019s separately implemented verifier against final retained source/study. It imports no garden modules: alternate MatrixMarket parser, math.fsum moments, covariance eigendecomposition, dense graph, direct rank trustworthiness.",
+    "result": {
+      "source_sha256": "847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5",
+      "study_sha256": "d1d49c27f24252a3a26539dc4227602fb7c41694debca37bb38d9541ea774cb9",
+      "run_id": "2cefa5d02b176ec40a1f98e546867ddddb45174f35837a880cbb8f5b34648f1a",
+      "source_genes": 32738,
+      "source_barcodes": 2700,
+      "nonzeros": 2286884,
+      "total_umis": 6390631,
+      "retained_barcodes": 2638,
+      "excluded_barcodes": 62,
+      "selected_genes": 1000,
+      "pca_components": 20,
+      "cluster_sizes": [
+        1198,
+        526,
+        301,
+        49
+      ],
+      "noise": 564,
+      "trustworthiness_k15": 0.9699807442434469,
+      "cohort_csv": null,
+      "max_absolute_errors": {
+        "selected_log_means": 1.2434497875801753e-14,
+        "selected_sample_variances": 8.548717289613705e-14,
+        "pca_eigenvalues": 3.836930773104541e-13,
+        "pca_subspace": 1.4429776817870277e-13,
+        "scores_from_loadings": 2.5224267119483557e-13,
+        "explained_ratios": 2.220446049250313e-16,
+        "k_distance": 3.552713678800501e-15,
+        "trustworthiness": 0.0
+      },
+      "independence": "No garden imports: SciPy MatrixMarket reader, per-gene math.fsum moments, covariance eigendecomposition, dense pairwise distances and graph connected components; direct rank trustworthiness. t-SNE optimizer itself is not independently reimplemented.",
+      "versions": {
+        "numpy": "2.3.5",
+        "scipy": "1.16.3"
+      }
+    }
+  },
+  "limits": [
+    "No retraining, Nextflow run, live service/database mutation or browser interaction performed by reviewer.",
+    "No independent reimplementation of the t-SNE optimizer; trustworthiness was independently recalculated.",
+    "One historical donor; no cell-type ground truth or clinical interpretation."
+  ],
+  "files": {
+    "garden/source.py": "87f75da83bdbd3d22573242c1df507d0d5776347093b315c75e1852b9b8379e6",
+    "garden/analysis.py": "41ed82542e70fe2e280fef6edc354591c4a01e2b9d911c2937d7f4bdfa5ba812",
+    "garden/clustering.py": "7e5ac3a34f056d7d766b33187457471aaa5f0be6a84dba4611e4146ee2d2cf81",
+    "garden/contract.py": "b254efb2ef59f9acac43855d7246cf5a9d3e3b6ac3299348ab33b57e1b49b98c",
+    "garden/cli.py": "bba2070d4dcaf98bf237597c3b73db28f68a83b24e327228774f91b1faa2c7ed",
+    "garden/stages.py": "b7248435c56ab4feb92d7d08abc886a8fd63740b08489a77895f029ee0cef855",
+    "scripts/verify_reference.py": "1d56fd4fb7b50856f362124b88946573918e87b256e0b53898b1020a75ffb931"
+  },
+  "hash_encoding": "UTF-8 source normalized to LF",
+  "receipt_schema_followup": {
+    "reviewed_utc": "2026-11-30T00:36:23.339924+00:00",
+    "source_review": "Stage schema 2 separates canonical-content parent links from exact raw receipt hashes retained for in-stage mutation checks. Final implementation and artifact inventories remain bound. The independent verifier reconstructs the same portable JSON-content links without garden imports.",
+    "executed_checks": [
+      "Reran the independent retained-source numerical verifier successfully against regenerated baseline.",
+      "Independently reordered all nested receipt object keys and changed JSON whitespace; all five canonical parent links remain identical."
+    ],
+    "previous_run_id": "e1e7539ef92f6ee92868e6f4d1d179540b3fcd0ca5cdfe6a8e12572970b27f9c",
+    "previous_study_sha256": "79914f9238b0e34b0f285efb341590a18f33c7cde50f26bc31a820793a7aba53",
+    "numerical_changes": "None: every independently reported result and error bound is exactly equal to the prior review after excluding run/study identity.",
+    "previous_source_hashes": {
+      "garden/source.py": "87f75da83bdbd3d22573242c1df507d0d5776347093b315c75e1852b9b8379e6",
+      "garden/analysis.py": "41ed82542e70fe2e280fef6edc354591c4a01e2b9d911c2937d7f4bdfa5ba812",
+      "garden/clustering.py": "7e5ac3a34f056d7d766b33187457471aaa5f0be6a84dba4611e4146ee2d2cf81",
+      "garden/contract.py": "b254efb2ef59f9acac43855d7246cf5a9d3e3b6ac3299348ab33b57e1b49b98c",
+      "garden/cli.py": "bba2070d4dcaf98bf237597c3b73db28f68a83b24e327228774f91b1faa2c7ed",
+      "garden/stages.py": "031bf949afa20c2c4aed10a9eee7b472cea1c2d7903526df6978f2a7eed37909",
+      "scripts/verify_reference.py": "e5eae0d012182159dd6229f5b18b64382c1f59f1845986f6090b575e15f9d600"
+    }
+  }
+}

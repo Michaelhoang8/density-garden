@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "run_id": "2cefa5d02b176ec40a1f98e546867ddddb45174f35837a880cbb8f5b34648f1a",
+  "files": {
+    "study.json": {
+      "sha256": "d1d49c27f24252a3a26539dc4227602fb7c41694debca37bb38d9541ea774cb9",
+      "bytes": 2847745
+    },
+    "loadings.npz": {
+      "sha256": "c442014877dde3d1d00b9ee6d046dd1987c93d7d14d8a8fa68653dae84c9272d",
+      "bytes": 153517
+    }
+  }
+}

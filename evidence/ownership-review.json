@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-11-30T00:22:19.894397+00:00",
+  "status": "No remaining actionable finding in bounded source review",
+  "scope": [
+    "Read local HTTP body/Host/Origin boundaries and immutable source-bound study access",
+    "Read analysis ownership, cancellation/acceptance locking, process cleanup and parent-loss mode",
+    "Read stage dependency/settings/hash fences and accepted artifact validation"
+  ],
+  "resolved_findings": [
+    {
+      "finding": "Service-launched analysis child originally had stdin=DEVNULL and no owner-death guard, leaving the child outside the parent timeout loop after abrupt parent termination.",
+      "resolution": "Service now owns a private stdin pipe and launches CLI with --owned-parent; the CLI watches that descriptor with unbuffered os.read and exits on EOF. Normal/cancel cleanup closes and reaps owned handles.",
+      "verification": "Source re-read only. Owner-executed controlled supervisor-loss evidence is separately retained in evidence/owner-loss.json."
+    },
+    {
+      "finding": "A damaged accepted manifest with files:null raised TypeError before validation; startup only skipped ValueError/OSError/KeyError and could fail instead of retaining the damaged artifact without activation.",
+      "resolution": "Artifact loader validates files and nested SHA/size entry types, bounds file reads and translates malformed nested structures into ValueError.",
+      "verification": "Source and focused regression code re-read only; no tests run by this reviewer."
+    }
+  ],
+  "limits": [
+    "No analytical execution, tests, owner-loss drill, browser, live API, model output or shared state mutation was performed by this reviewer.",
+    "No biological/statistical correctness certification; numerical/source oracles are separately attributed.",
+    "Local source and state files remain trusted; no adversarial filesystem sandbox claim."
+  ],
+  "source_sha256": {
+    "garden/service.py": "1f797893071347dfa037147f82d748d859048ad438fdb92bc5f7c1f9cd717bd7",
+    "garden/server.py": "edb3e0f59d95d6306b611a74ad0f8ea58560f438b4cfc3ad545605faba6d61cf",
+    "garden/artifacts.py": "c0110d5b92a9295795255989e57018686a96d07be08ea159da657d1f9b902033",
+    "garden/stages.py": "b7248435c56ab4feb92d7d08abc886a8fd63740b08489a77895f029ee0cef855",
+    "garden/cli.py": "bba2070d4dcaf98bf237597c3b73db28f68a83b24e327228774f91b1faa2c7ed",
+    "garden/contract.py": "b254efb2ef59f9acac43855d7246cf5a9d3e3b6ac3299348ab33b57e1b49b98c",
+    "tests/test_workbench.py": "bb8991bb1390b417efadb19c4169d4133b75dbb5bd78ec6acf7ed08e388f17a3"
+  },
+  "hash_encoding": "UTF-8 LF-normalized source",
+  "follow_up": {
+    "reviewed_at": "2026-11-30T00:24:06.580017+00:00",
+    "scope": "Source-only recheck of additive legacy route transformation and its HTTP regression; no test/browser/service execution by reviewer.",
+    "change": "Legacy HTML absolute stylesheet/module references now point into /legacy/, and its worker URL points to /legacy/worker.js. GET and HEAD use the same transformed byte representation and measured Content-Length. Ownership and analytical code unchanged."
+  },
+  "receipt_follow_up": {
+    "reviewed_at": "2026-11-30T00:39:25.449531+00:00",
+    "scope": "Source-only recheck of schema 2 stage receipt identity; no execution, tests, pipeline, browser or live-state actions by reviewer.",
+    "change": "Published parent references now hash canonical decoded JSON receipts; a separate raw_inputs digest still rejects any upstream receipt byte change during stage execution. Output-file hashes, exact stage/output inventories, settings and implementation fences remain enforced.",
+    "before_sha256": "031bf949afa20c2c4aed10a9eee7b472cea1c2d7903526df6978f2a7eed37909",
+    "after_sha256": "b7248435c56ab4feb92d7d08abc886a8fd63740b08489a77895f029ee0cef855"
+  }
+}
