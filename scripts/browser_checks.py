@@ -49,7 +49,10 @@ def main():
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             context = browser.new_context(
-                viewport={"width": 1440, "height": 1000}, accept_downloads=True
+                viewport={"width": 1440, "height": 1000},
+                accept_downloads=True,
+                record_video_dir=str(directory / "video"),
+                record_video_size={"width": 1440, "height": 1000},
             )
             context.tracing.start(screenshots=True, snapshots=True)
             page = context.new_page()
@@ -63,6 +66,7 @@ def main():
                 expect(page.locator("#inspector")).to_be_hidden()
                 assert page.evaluate("document.fonts.check('16px Onest')")
                 checks.append("boot verified study with full plot and local font")
+                page.screenshot(path=str(directory / "overview.png"), full_page=True)
                 page.get_by_role(
                     "button", name="Analysis & cell details", exact=True
                 ).click()
@@ -81,6 +85,9 @@ def main():
                     "button", name="MS4A1 ENSG00000156738", exact=True
                 ).click()
                 expect(page.locator("#color-by")).to_have_value("expression")
+                page.screenshot(
+                    path=str(directory / "gene-expression.png"), full_page=True
+                )
                 with page.expect_download() as download:
                     page.get_by_role(
                         "button", name="Export cohort CSV", exact=True
@@ -119,6 +126,9 @@ def main():
                 )
                 expect(page.locator("#legend")).to_contain_text("Noise · 204")
                 assert page.locator("#study-select option").count() == 2
+                page.screenshot(
+                    path=str(directory / "radius-result.png"), full_page=True
+                )
                 page.get_by_role("button", name="Run analysis", exact=True).click()
                 expect(
                     page.get_by_role("button", name="Run analysis", exact=True)
@@ -163,6 +173,7 @@ def main():
                 checks.append(
                     "390px plot and expanded controls have no document overflow"
                 )
+                mobile.close()
                 assert not errors, errors
             except BaseException:
                 try:
@@ -179,6 +190,7 @@ def main():
                 raise
             finally:
                 context.tracing.stop(path=str(directory / "trace.zip"))
+                context.close()
                 browser.close()
         (directory / "checks.json").write_text(
             json.dumps(
