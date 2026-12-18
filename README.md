@@ -69,8 +69,6 @@ Tests cover parser precision, inclusive boundaries, ambiguous borders, stage-cha
 
 ## Role connection
 
-The recent [GSC/PHSA Computational Biologist – Software Development posting](https://www.bcgsc.ca/careers/computational-biologist-software-development-3) asks for Python scientific pipelines, testing, resource awareness, documentation and Nextflow. This project demonstrates those responsibilities through a reproducible public-data workflow. The primary indexed description was reviewed; a direct fetch returned 403, so current-open status is **unverified**. Its embedded `2026_10_06` reference is not represented as a confirmed publication date. [Exact role facts and mapping](docs/job-source.json).
-
 This is exploratory software, not a clinical analysis. It does not rerun alignment/cell calling, model donor variation, assign cell types, correct ambient RNA/doublets or infer disease. A zero UMI does not prove biological absence. Method versions and artifact hashes distinguish reproducibility from a promise of bit-identical floating-point output on every platform.
 
 ## Running workflows
@@ -131,7 +129,6 @@ Every image below is a capture of the running local application. Dataset corrupt
 - [Architecture and execution ownership](docs/ARCHITECTURE.md)
 - [Source, licences and toolchain provenance](docs/PROVENANCE.md)
 - [Runbook and export verification](docs/RUNBOOK.md)
-- [Interview explanation](docs/INTERVIEW.md)
 - [Validation evidence](docs/VALIDATION.md)
 
 Application code uses the existing MIT licence. The count dataset is attributed to 10x Genomics under CC BY 4.0; Onest and Azeret Mono are locally bundled under the SIL Open Font License. These licences are separate from the application licence.

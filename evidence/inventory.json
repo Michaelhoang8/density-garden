@@ -40,10 +40,6 @@
       "sha256": "80cb53d6758b21a59819090dff6961970fc1aa13a1126ee122b95bc0931e9c3e",
       "bytes": 3916
     },
-    "docs/INTERVIEW.md": {
-      "sha256": "990081307699eb4557164ed80a540d134032147e4b31dd3e0439b4c44b58f3a8",
-      "bytes": 3808
-    },
     "docs/LEGACY.md": {
       "sha256": "b327e751f4317f3f0bb41e7bcf497ac30ee3dd03324b759174678599b4ea5d19",
       "bytes": 5974
@@ -71,10 +67,6 @@
     "docs/example.json": {
       "sha256": "06317f35d6dc7b51ed6b69d1791b90e73f1c222ee6b4d3cd53a28c86b9aad3d6",
       "bytes": 612
-    },
-    "docs/job-source.json": {
-      "sha256": "79515254716adea0a820285ff6a6925a93076cc35dc84e1f1c64a814c02c44b4",
-      "bytes": 1769
     },
     "docs/screenshots/analysis.jpg": {
       "sha256": "de8c847ef1f4add03a1d88a28da22ed80e272d310f36c9313523af9ab7b117ca",

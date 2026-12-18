@@ -2,7 +2,7 @@
 
 ## Public counts
 
-[10x Genomics: 3k PBMCs from a Healthy Donor, Cell Ranger 1.1.0](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0) explicitly identifies one healthy donor, 2,700 detected cells, publication on 26 May 2016 and **Creative Commons Attribution 4.0**. It is a historical benchmark, not a new Canadian cohort. It is used to demonstrate responsibilities from a Canadian bioinformatics role.
+[10x Genomics: 3k PBMCs from a Healthy Donor, Cell Ranger 1.1.0](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0) explicitly identifies one healthy donor, 2,700 detected cells, publication on 26 May 2016 and **Creative Commons Attribution 4.0**. It is a historical benchmark, not a new Canadian cohort.
 
 The original 7,621,991-byte [filtered count archive](https://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz) is retained unchanged, SHA-256:
 
@@ -13,10 +13,6 @@ The original 7,621,991-byte [filtered count archive](https://cf.10xgenomics.com/
 [The source manifest](../sources/pbmc3k/manifest.json) records retrieval, exact URL, size, licence and attribution. [The CC BY legal text](../sources/pbmc3k/CC-BY-4.0.txt) is retained byte-for-byte. The three archive members are read without extracting filesystem paths. Their exact hashes, gene/barcode counts and total 6,390,631 UMIs are recorded in each study. This is the **1.1.0** release; the distinct 1.0.0 web page reports a different detected-cell count and is not mixed into this source.
 
 The current [10x matrix documentation](https://www.10xgenomics.com/support/software/cell-ranger/latest/analysis/outputs/cr-outputs-mex-matrices) explains UMI row/column semantics. The retained 1.1.0 files use the older `genes.tsv` format, not the newer three-column feature format. No gene annotation API is called; displayed symbols and Ensembl IDs come from the original archive.
-
-## Role reference
-
-[GSC/PHSA Computational Biologist – Software Development](https://www.bcgsc.ca/careers/computational-biologist-software-development-3), Vancouver hybrid, asks for a relevant bachelor's degree and two years of related experience. The employer's reference embeds `2026_10_06`; this is date evidence inside a reference, not an independently established publication date. The complete primary-domain indexed posting was reviewed on 29 November 2026. Direct fetch returned 403, so **current-open status remains unverified**. No raw successful HTTP page archive is claimed. [Job facts and mapped duties](job-source.json) distinguish the role reference from project experience.
 
 ## Toolchain
 
