@@ -67,7 +67,7 @@ python scripts/check_owner_loss.py
 
 Tests cover parser precision, inclusive boundaries, ambiguous borders, stage-chain mutation, malformed artifacts, JSON/HTTP limits, cancellation/reaping, owner loss and failed-result retention. The original seven JavaScript tests still compare 300 generated clouds with an all-pairs oracle. Hosted CI adds a real Chromium workflow and actual Nextflow execution; local browser screenshots are separately recorded from the running app.
 
-## Role connection
+## Scope
 
 This is exploratory software, not a clinical analysis. It does not rerun alignment/cell calling, model donor variation, assign cell types, correct ambient RNA/doublets or infer disease. A zero UMI does not prove biological absence. Method versions and artifact hashes distinguish reproducibility from a promise of bit-identical floating-point output on every platform.
 
