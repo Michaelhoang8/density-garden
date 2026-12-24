@@ -97,7 +97,7 @@ def main():
         ROOT / "docs/screenshots/manifest.json",
         {
             "recorded_at": datetime.now(timezone.utc).isoformat(),
-            "capture": "Actual running local app, root CUA browser session; original JPEG bytes retained. No render mockups or generated plots substituted for screenshots.",
+            "capture": "Actual running local app, browser session; original JPEG bytes retained. No render mockups or generated plots substituted for screenshots.",
             "desktop_client_width": 1265,
             "mobile_client_and_scroll_width": 375,
             "notes": "Desktop images include full-page captures and viewport dialogs; their byte dimensions above are authoritative. All final images follow the canonical receipt correction. Main and legacy local fonts were loaded. Root reported no console errors/warnings.",

@@ -1,4 +1,4 @@
-"""Hosted Chromium workflow; local screenshots are captured separately by root CUA."""
+"""Hosted Chromium workflow; local screenshots are captured separately in a local browser."""
 
 import json
 import socket

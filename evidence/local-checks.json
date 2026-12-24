@@ -122,9 +122,9 @@
     "garden/stages.py": "b7248435c56ab4feb92d7d08abc886a8fd63740b08489a77895f029ee0cef855",
     "scripts/acquire.py": "5add07769fa665e62b4c8e69abc83070112138752fcd6aa352cb1b587083ecda",
     "scripts/bootstrap_nextflow.py": "ee3a806fe096296be5b82fb7ad39a49ab98466bb64096e84109d9b5b3e61416f",
-    "scripts/browser_checks.py": "3803e8e2e5396e118bf636a06bea204bbb1db229ecd79b7597b5d3d83992ac9f",
+    "scripts/browser_checks.py": "a2a71b6d02620c3ee14f4a178d8be78961647de04aa78cb681f9f78a0ece3420",
     "scripts/check_owner_loss.py": "9112338c1ecec5d34579043060996f9ae96b2e6a2204734b12ccabb0fde5ccb6",
-    "scripts/finalize_evidence.py": "92e779b0b85ab3aaa985f2d7c747268c80814c8a536bbeb56af8dc6eff84e43e",
+    "scripts/finalize_evidence.py": "718d2c014999adc115c789a82abf453205be841f18182156d0c4162067b25e4d",
     "scripts/nextflow_checks.py": "a0d38e08228a13e094a92b7a0e90d6e49c1e9d85c24fc1f21c2ddfbd1fcc0aaf",
     "scripts/validate.py": "6c5f492e4be63413dfa8158b87c78dc9e38703581d91aa92c984e9d793d79a82",
     "scripts/verify_browser.py": "ae3ba1ce7937544bad53ad1f92bf375f40c8297b0236413096cec411cc091595",
@@ -182,7 +182,7 @@
       "at": "2026-11-30T01:00:08.637967+00:00",
       "path": "scripts/browser_checks.py",
       "previous_sha256": "276b55bc6486277459af53e431728d6a431feefc77132650ffdfc6947258c7bb",
-      "current_sha256": "3803e8e2e5396e118bf636a06bea204bbb1db229ecd79b7597b5d3d83992ac9f",
+      "current_sha256": "a2a71b6d02620c3ee14f4a178d8be78961647de04aa78cb681f9f78a0ece3420",
       "reason": "Retain full-size actual hosted video and three desktop screenshots alongside the existing browser trace. Context explicitly closes to flush video.",
       "executed_commands": [
         [

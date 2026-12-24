@@ -93,8 +93,8 @@
       "bytes": 62665
     },
     "docs/screenshots/manifest.json": {
-      "sha256": "accd2b510bf208888649415b91db58be2f9396be1a467538d09ad607086f4ef8",
-      "bytes": 5505
+      "sha256": "b3257ee7a5d0f4c8b3100bc37766790abf7520946185af8081a959d256f32c3e",
+      "bytes": 5496
     },
     "docs/screenshots/mobile.jpg": {
       "sha256": "4912927b3e015a62dde49858bf11209e77b4178445f31b90e7409d091c23265e",
@@ -145,8 +145,8 @@
       "bytes": 1918390
     },
     "evidence/browser-session.json": {
-      "sha256": "4db2cc492d08868fb635619ebb10b18244d136b36c5cc16e2d444bbe3e8e4ef2",
-      "bytes": 5804
+      "sha256": "cc51a414f33f71348ca0ca7091ff35271af9c23ecad34d4788c58399a5442b40",
+      "bytes": 5798
     },
     "evidence/ci/qualification-46331532275/accepted-radius-rechecked.json": {
       "sha256": "c3a2862360e230e7f3bf70cc429c7b602f3d2f7c687f51d7ca6fa57197ba3538",
@@ -365,7 +365,7 @@
       "bytes": 1337
     },
     "evidence/local-checks.json": {
-      "sha256": "14cb899681e72f891038274130522116321ecdafffd7e83655497ae5002a8f7f",
+      "sha256": "81db054e45f86d4bb3186e94291ad2c621a6289018ed082f332e96fd8eb4578c",
       "bytes": 15287
     },
     "evidence/nextflow-cold.tsv": {
@@ -469,16 +469,16 @@
       "bytes": 1109
     },
     "scripts/browser_checks.py": {
-      "sha256": "3803e8e2e5396e118bf636a06bea204bbb1db229ecd79b7597b5d3d83992ac9f",
-      "bytes": 9409
+      "sha256": "a2a71b6d02620c3ee14f4a178d8be78961647de04aa78cb681f9f78a0ece3420",
+      "bytes": 9416
     },
     "scripts/check_owner_loss.py": {
       "sha256": "9112338c1ecec5d34579043060996f9ae96b2e6a2204734b12ccabb0fde5ccb6",
       "bytes": 4877
     },
     "scripts/finalize_evidence.py": {
-      "sha256": "92e779b0b85ab3aaa985f2d7c747268c80814c8a536bbeb56af8dc6eff84e43e",
-      "bytes": 7113
+      "sha256": "718d2c014999adc115c789a82abf453205be841f18182156d0c4162067b25e4d",
+      "bytes": 7104
     },
     "scripts/nextflow_checks.py": {
       "sha256": "a0d38e08228a13e094a92b7a0e90d6e49c1e9d85c24fc1f21c2ddfbd1fcc0aaf",
