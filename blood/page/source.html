@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A garden in a drop of blood</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2");font-weight:300 900}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:100 900}
+:root{--grass:#78c850;--deep:#2f7a2b;--ink:#14330f;--soil:#33231a;--paper:#fffef7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grass);color:var(--ink);font:500 1.12rem/1.42 Text,sans-serif}
+h1,h2{font-family:Show,serif;margin:0;line-height:1.03;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(2.6rem,7vw,6.3rem)}
+h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+p{margin:0;max-width:64ch}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.in{max-width:1420px;margin:auto;padding:0 clamp(14px,3.6vw,48px)}
+header{padding-top:clamp(22px,3.6vw,48px)!important;padding-bottom:22px!important;display:grid;gap:12px}
+header p{font-size:1.3rem;font-weight:550}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{border:0;border-radius:10px;background:#a5dd86;font-weight:750;padding:11px 18px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.yard{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:24px;align-items:start}
+.bed{background:var(--soil);border-radius:20px;border:10px solid #8a5a33;position:relative;overflow:hidden}
+.bed canvas{display:block;width:100%;aspect-ratio:1.12;touch-action:manipulation;cursor:pointer}
+.side{display:grid;gap:14px}
+.packets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.packets button{border:0;padding:0;background:var(--paper);border-radius:8px;overflow:hidden;text-align:center;display:grid;grid-template-rows:auto auto 1fr;line-height:1.15}
+.packets .art{display:block;width:100%}
+.packets b{font:800 1.12rem/1.1 Show,serif;padding:9px 6px 2px}
+.packets span{font-weight:650;font-size:1rem;padding:0 6px 10px}
+.packets button[aria-pressed=true]{outline:5px solid var(--ink);outline-offset:2px}
+.card{background:var(--paper);border-radius:14px;padding:18px 20px;display:grid;gap:9px}
+.card.good{background:#dff7cf}
+#say{font:700 1.3rem/1.25 Show,serif}
+.other{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:700}
+select{border:2px solid var(--ink);border-radius:8px;background:#fff;padding:7px 10px;font-weight:650}
+.reach input{width:100%;accent-color:var(--deep)}
+.reach output{font:800 2.2rem/1 Show,serif}
+.patches{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.patches li{display:flex;gap:10px;align-items:center;font-weight:650}
+.patches i{width:22px;height:22px;border-radius:50%;flex:none}
+#cell dl{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:0;font-weight:600}
+#cell dd{margin:0;font-variant-numeric:tabular-nums}
+.after{padding-top:40px;padding-bottom:58px;display:grid;grid-template-columns:1fr 1fr;gap:26px 54px;align-items:start}
+.after>div{display:grid;gap:12px}
+summary{cursor:pointer;font-weight:800}
+.after ul{padding-left:21px;margin:9px 0 0;display:grid;gap:7px}
+a{color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:1000px){.yard,.after{grid-template-columns:minmax(0,1fr)}.packets{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:700px){.packets{grid-template-columns:repeat(3,minmax(0,1fr))}.packets span{font-size:.95rem}.bed{border-width:6px;border-radius:14px}}
+</style>
+<header class="in"><h1>A garden in a drop of blood</h1><p>Every flower here is a real cell from one person’s blood, 2,638 of them. Cells that do the same job use the same genes, and they grow in patches. Can you work out who lives where?</p></header>
+<main class="in">
+<div class="tabs"><button id="tplant" aria-pressed="true">Plant the signs</button><button id="tfence" aria-pressed="false">Let the computer draw fences</button></div>
+<div class="yard"><div class="bed"><canvas id="bed" role="img" tabindex="0"></canvas></div>
+<div class="side"><div id="plant" class="side"><div class="packets" id="packets"></div><div class="card" id="note" aria-live="polite"><p id="say"></p><p id="job"></p></div>
+<div class="card other"><label for="gene">Or try any gene</label><select id="gene"></select></div></div>
+<div id="fence" class="side" hidden><div class="card reach"><label for="reach"><b>How far is a neighbour?</b></label><output id="far"></output><input id="reach" type="range" min="0" max="10" step="1" value="5"><p id="fsay"></p></div><div class="card"><ul class="patches" id="patches"></ul></div></div>
+<div class="card" id="cell"></div></div></div>
+<section class="after"><div><h2>Nobody labelled these</h2><p>The machine that read this blood counted molecules. It never said “this one’s a T cell”. People worked that out the way you just did: find a gene that only one kind of cell uses, and see where it lights up.</p><p>The fences show the hard part. Set the reach too short and everyone’s a stranger. Too long and it’s all one patch. Nothing in the numbers tells you where to stop.</p></div>
+<div><details open><summary>Good to know</summary><ul>
+<li>The blood came from one healthy person, and was published by 10x Genomics in 2016. All we have is counts. There’s nothing here that says who it was.</li>
+<li>The picture squashes 20 measurements into 2, so cells that look close usually are, but the gaps don’t mean much. The fences use all 20.</li>
+<li>A gene that shows zero may still be there. The machine only catches some of what’s in a cell.</li>
+<li>62 cells were left out before this. They looked broken, or like two cells stuck together.</li>
+<li>This is for exploring. It can’t tell anyone if they’re sick.</li></ul></details>
+<p>Cells: <a href="https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0">3k PBMCs from a healthy donor</a>, 10x Genomics, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div></section>
+</main>
+<script>
+const PACKED="@@DATA@@";
+@@CODE@@
+</script>
+</html>

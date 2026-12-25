@@ -1,27 +1,27 @@
 @font-face {
-  font-family: Onest;
-  src: url("/fonts/onest.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "Sansita";
+  src: url("/blood/page/Sansita.woff2") format("woff2");
+  font-weight: 300 900;
   font-display: swap;
 }
 @font-face {
-  font-family: "Azeret Mono";
-  src: url("/fonts/azeret-mono.ttf") format("truetype");
+  font-family: "Hanken";
+  src: url("/blood/page/Hanken.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 :root {
-  color-scheme: dark;
-  --bg: #101015;
-  --panel: #19191f;
-  --line: #36343e;
-  --text: #f1edf5;
-  --muted: #bbb4c5;
-  --purple: #bca6ff;
-  --accent: #e7f29c;
-  --red: #ff9c9f;
-  font-family: Onest, sans-serif;
-  font-size: 16px;
+  color-scheme: light;
+  --bg: #fffef7;
+  --panel: #fffef7;
+  --line: #e9f3dc;
+  --text: #14330f;
+  --muted: #46603f;
+  --purple: #2f7a2b;
+  --accent: #8a5a10;
+  --red: #c02a1c;
+  font-family: Hanken, sans-serif, sans-serif;
+  font-size: 18.5px;
   color: var(--text);
   background: var(--bg);
 }
@@ -35,7 +35,7 @@ button,
 input,
 select {
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 1.05rem;
 }
 button,
 a,
@@ -50,7 +50,7 @@ a {
 }
 button {
   border: 1px solid var(--line);
-  background: #24232c;
+  background: #e9f3dc;
   color: var(--text);
   border-radius: 5px;
   padding: 0.6rem 0.75rem;
@@ -60,8 +60,8 @@ button {
     border-color 0.15s;
 }
 button:hover:not(:disabled) {
-  background: #34313e;
-  border-color: #80728f;
+  background: #e9f3dc;
+  border-color: #46603f;
 }
 button:disabled,
 select:disabled,
@@ -85,8 +85,8 @@ input,
 select {
   min-width: 0;
   width: 100%;
-  background: #101015;
-  border: 1px solid #504b59;
+  background: #fffef7;
+  border: 1px solid #a9bd96;
   color: var(--text);
   padding: 0.6rem 0.65rem;
   border-radius: 4px;
@@ -101,7 +101,7 @@ select {
 }
 label {
   display: block;
-  font-size: 0.875rem;
+  font-size: 1.05rem;
   line-height: 1.5;
 }
 label input,
@@ -110,7 +110,7 @@ label select {
 }
 label > span {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 h1,
@@ -121,13 +121,13 @@ p {
 h1 {
   font-size: clamp(1.6rem, 2.4vw, 2.5rem);
   font-weight: 500;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
   line-height: 1.2;
 }
 h2 {
   font-size: 1rem;
   font-weight: 550;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
 }
 .masthead {
   height: 76px;
@@ -143,12 +143,13 @@ h2 {
   font-weight: 600;
   color: var(--text);
   text-decoration: none;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 .wordmark span {
   margin-left: 1.2rem;
   font:
-    0.75rem "Azeret Mono",
+    0.75rem Hanken,
+    sans-serif,
     monospace;
   color: var(--muted);
   letter-spacing: 0;
@@ -157,7 +158,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  font-size: 0.875rem;
+  font-size: 1.05rem;
 }
 .masthead nav button {
   background: none;
@@ -182,7 +183,8 @@ h2 {
 }
 .eyebrow {
   font:
-    0.75rem "Azeret Mono",
+    0.75rem Hanken,
+    sans-serif,
     monospace;
   color: var(--muted);
   margin-bottom: 0.6rem;
@@ -202,8 +204,8 @@ h2 {
   min-width: 55px;
 }
 .segmented button[aria-pressed="true"] {
-  background: #d9c9ff;
-  color: #21172e;
+  background: #2f7a2b;
+  color: #fffef7;
 }
 .plot-meta {
   display: flex;
@@ -211,7 +213,7 @@ h2 {
   align-items: center;
   margin-top: 1.3rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1.05rem;
   flex-wrap: wrap;
 }
 .plot-meta > span {
@@ -220,7 +222,7 @@ h2 {
 .plot-meta button {
   padding: 0.35rem 0.5rem;
   background: none;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
 }
 .plot-meta button[aria-pressed="true"] {
   border-color: var(--accent);
@@ -249,7 +251,7 @@ canvas {
   left: 50%;
   bottom: 5px;
   transform: translateX(-50%);
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   color: var(--muted);
   white-space: nowrap;
   pointer-events: none;
@@ -260,7 +262,8 @@ canvas {
   left: 50%;
   transform: translateX(-50%);
   font:
-    0.75rem "Azeret Mono",
+    0.75rem Hanken,
+    sans-serif,
     monospace;
   color: var(--muted);
   white-space: nowrap;
@@ -273,7 +276,8 @@ canvas {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font:
-    0.75rem "Azeret Mono",
+    0.75rem Hanken,
+    sans-serif,
     monospace;
   color: var(--muted);
   pointer-events: none;
@@ -281,11 +285,12 @@ canvas {
 .tooltip {
   position: absolute;
   pointer-events: none;
-  background: #25202f;
-  border: 1px solid #7b6f8f;
+  background: #e9f3dc;
+  border: 1px solid #a9bd96;
   padding: 0.6rem 0.75rem;
   font:
-    0.75rem "Azeret Mono",
+    0.75rem Hanken,
+    sans-serif,
     monospace;
   line-height: 1.7;
   box-shadow: 0 8px 30px #0008;
@@ -302,7 +307,7 @@ canvas {
   padding: 0.2rem 0 0.85rem;
 }
 .legend button {
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   background: none;
   padding: 0.35rem 0.5rem;
   border-color: transparent;
@@ -321,14 +326,14 @@ canvas {
   display: flex;
   gap: 0.7rem;
   align-items: center;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 .scale-bar {
   display: inline-block;
   width: 140px;
   height: 8px;
-  background: linear-gradient(90deg, #453450, #9a629c, #f9db8f);
+  background: linear-gradient(90deg, #e9f3dc, #a9bd96, #8a5a10);
   border-radius: 10px;
 }
 .expression-controls {
@@ -376,20 +381,21 @@ canvas {
 .gene-results small {
   display: block;
   font:
-    0.75rem "Azeret Mono",
+    0.75rem Hanken,
+    sans-serif,
     monospace;
   color: var(--muted);
   margin-top: 3px;
 }
 .gene-summary {
   padding-top: 1.5rem;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--muted);
 }
 .gene-summary strong {
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 1.08rem;
 }
 .inspector {
   border-left: 1px solid var(--line);
@@ -401,7 +407,7 @@ canvas {
   margin: 0.2rem 0 0.6rem;
 }
 .text-link {
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
 }
 .inspector-tabs {
   display: flex;
@@ -429,13 +435,13 @@ canvas {
   margin: 1.3rem 0 0.7rem;
 }
 .section-heading > span {
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 .section-heading button {
   background: none;
   border: 0;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   padding: 0;
   color: var(--purple);
 }
@@ -446,7 +452,7 @@ canvas {
   margin: 0.6rem 0 0.9rem;
 }
 .small {
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -457,13 +463,13 @@ canvas {
   flex-wrap: wrap;
 }
 .exclusions button {
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   color: var(--red);
   background: transparent;
   padding: 0.35rem 0.45rem;
 }
 .draft-state {
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   color: var(--muted);
   padding: 1rem 0 0.6rem;
 }
@@ -473,18 +479,18 @@ canvas {
 .primary {
   width: 100%;
   background: var(--accent);
-  color: #20251b;
+  color: #fffef7;
   border-color: var(--accent);
   font-weight: 600;
 }
 .primary:hover:not(:disabled) {
-  background: #f0ffc1;
+  background: #8a5a10;
 }
 .sensitivity {
   margin-top: 1.2rem;
   border-top: 1px solid var(--line);
   padding-top: 1rem;
-  font-size: 0.875rem;
+  font-size: 1.05rem;
 }
 summary {
   cursor: pointer;
@@ -501,7 +507,7 @@ details[open] summary::after {
 table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   text-align: left;
 }
 th,
@@ -524,7 +530,8 @@ td:first-child {
 }
 .cohort strong {
   font:
-    1.3rem "Azeret Mono",
+    1.3rem Hanken,
+    sans-serif,
     monospace;
   color: var(--accent);
 }
@@ -534,17 +541,18 @@ td:first-child {
 }
 .notice {
   padding: 0.85rem 2rem;
-  background: #342833;
-  color: #ffe4e4;
-  border-bottom: 1px solid #7b535e;
-  font-size: 0.875rem;
+  background: #e9f3dc;
+  color: #14330f;
+  border-bottom: 1px solid #a9bd96;
+  font-size: 1.05rem;
 }
 .cell-detail {
   padding-top: 1.3rem;
 }
 .cell-detail h2 {
   font:
-    0.9rem "Azeret Mono",
+    0.9rem Hanken,
+    sans-serif,
     monospace;
   overflow-wrap: anywhere;
   line-height: 1.7;
@@ -553,10 +561,10 @@ td:first-child {
   display: inline-block;
   margin: 0.6rem 0;
   padding: 0.3rem 0.5rem;
-  background: #30293d;
-  color: #dcccff;
+  background: #e9f3dc;
+  color: #2f7a2b;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
 }
 .cell-detail dl {
   margin: 1rem 0;
@@ -567,32 +575,34 @@ td:first-child {
   justify-content: space-between;
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--line);
-  font-size: 0.875rem;
+  font-size: 1.05rem;
 }
 .cell-detail dt {
   color: var(--muted);
 }
 .cell-detail dd {
   margin: 0;
-  font-family: "Azeret Mono", monospace;
-  font-size: 0.8rem;
+  font-family: Hanken, sans-serif;
+  font-size: 0.96rem;
   text-align: right;
 }
 .cell-detail p {
-  font-size: 0.875rem;
+  font-size: 1.05rem;
   color: var(--muted);
   line-height: 1.6;
 }
 .cell-detail .gene-value {
   font:
-    2.8rem "Azeret Mono",
+    2.8rem Hanken,
+    sans-serif,
     monospace;
   color: var(--accent);
   margin: 0.7rem 0;
 }
 .cell-detail .gene-value span {
   font:
-    0.875rem Onest,
+    0.875rem Hanken,
+    sans-serif,
     sans-serif;
   color: var(--muted);
   margin-left: 0.6rem;
@@ -612,14 +622,14 @@ td:first-child {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 #progress li.active {
   color: var(--accent);
 }
 #progress p {
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 #cancel-analysis {
@@ -627,9 +637,9 @@ td:first-child {
   margin-top: 0.7rem;
 }
 dialog {
-  background: #1a181f;
+  background: #fffef7;
   color: var(--text);
-  border: 1px solid #575060;
+  border: 1px solid #a9bd96;
   border-radius: 9px;
   width: min(860px, calc(100% - 32px));
   max-height: 90vh;
@@ -637,7 +647,7 @@ dialog {
   box-shadow: 0 24px 100px #0009;
 }
 dialog::backdrop {
-  background: #07060ac9;
+  background: #fffef7c9;
 }
 .dialog-head {
   display: flex;
@@ -657,13 +667,13 @@ dialog h3 {
   margin: 1.3rem 0 0.6rem;
 }
 dialog code {
-  font-family: "Azeret Mono", monospace;
-  font-size: 0.75rem;
+  font-family: Hanken, sans-serif;
+  font-size: 0.9375rem;
   overflow-wrap: anywhere;
-  color: #cfc0eb;
+  color: #2f7a2b;
 }
 dialog dl {
-  font-size: 0.875rem;
+  font-size: 1.05rem;
 }
 dialog dt {
   margin-top: 0.6rem;
@@ -679,7 +689,7 @@ dialog dd {
 .table-scroll th {
   position: sticky;
   top: 0;
-  background: #1a181f;
+  background: #fffef7;
 }
 .muted {
   color: var(--muted);
@@ -753,13 +763,13 @@ dialog dd {
     gap: 0.8rem;
   }
   .plot-meta {
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
   }
   .plot-meta > span {
     flex-basis: 100%;
   }
   .plot-caption {
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     white-space: normal;
     text-align: center;
     width: 80%;
@@ -788,31 +798,31 @@ dialog dd {
 }
 
 .swatch.c0 {
-  background: #b5a1f5;
+  background: #2f7a2b;
 }
 .swatch.c1 {
-  background: #f5bc80;
+  background: #8a5a10;
 }
 .swatch.c2 {
-  background: #8bd6cb;
+  background: #2f7a2b;
 }
 .swatch.c3 {
-  background: #ed9abf;
+  background: #c02a1c;
 }
 .swatch.c4 {
-  background: #a9c885;
+  background: #2f7a2b;
 }
 .swatch.c5 {
-  background: #87bceb;
+  background: #2f7a2b;
 }
 .swatch.c6 {
-  background: #e2d780;
+  background: #8a5a10;
 }
 .swatch.c7 {
-  background: #c6a499;
+  background: #c02a1c;
 }
 .swatch.noise {
-  background: #93899f;
+  background: #46603f;
 }
 
 .workspace.details-closed {
@@ -822,8 +832,195 @@ dialog dd {
   display: none;
 }
 #details-toggle {
-  font-size: 0.875rem;
+  font-size: 1.05rem;
   color: var(--purple);
-  border-color: #68577b;
+  border-color: #a9bd96;
   padding: 0.45rem 0.65rem;
+}
+
+/* The same garden as the blood page. */
+:root {
+  --bg: #78c850;
+  font-family: Hanken, sans-serif;
+  font-weight: 500;
+}
+html,
+body {
+  background: #78c850;
+  color: #14330f;
+  font-family: Hanken, sans-serif;
+}
+h1,
+h2,
+h3,
+.wordmark {
+  font-family: Sansita, serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.masthead {
+  background: none;
+  border: 0;
+  padding-top: 22px;
+}
+.wordmark {
+  font-size: 34px;
+  color: #14330f;
+}
+.wordmark span {
+  display: none;
+}
+.masthead nav button,
+.masthead nav a {
+  background: #fffef7;
+  color: #14330f;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 700;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+.masthead nav a.garden-link {
+  background: #14330f;
+  color: #fff;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 52px);
+}
+.eyebrow {
+  font-size: 16px;
+}
+.workspace {
+  gap: 20px;
+  padding: 14px clamp(12px, 3vw, 40px) 40px;
+  border: 0;
+}
+.visual,
+.inspector {
+  background: #fffef7;
+  border: 0;
+  border-radius: 18px;
+  padding: clamp(14px, 2vw, 26px);
+}
+.canvas-wrap {
+  background: #33231a;
+  border: 8px solid #8a5a33;
+  border-radius: 14px;
+}
+.plot-caption,
+.axis-x,
+.axis-y {
+  color: #fffef7;
+  font-family: Hanken, sans-serif;
+  font-size: 15px;
+}
+button,
+select,
+input {
+  border: 2px solid #14330f;
+  border-radius: 9px;
+  background: #fff;
+  color: #14330f;
+  font-weight: 650;
+}
+button:hover {
+  background: #e9f3dc;
+}
+button[aria-pressed="true"] {
+  background: #14330f;
+  color: #fff;
+}
+.primary,
+.primary:hover {
+  background: #2f7a2b;
+  color: #fff;
+  border-color: #2f7a2b;
+}
+label {
+  font-weight: 700;
+  color: #14330f;
+}
+.legend button {
+  background: #fff;
+  border: 2px solid #c8d8b8;
+  font-size: 16px;
+}
+.legend .swatch,
+.swatch {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+.scale-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #4d7f3c, #ff9f5a, #ffe34d);
+}
+.swatch.c0 {
+  background: #4f8dff;
+}
+.swatch.c1 {
+  background: #ffb52e;
+}
+.swatch.c2 {
+  background: #ff6fb5;
+}
+.swatch.c3 {
+  background: #ff4b3a;
+}
+.swatch.c4 {
+  background: #c9a2ff;
+}
+.swatch.c5 {
+  background: #3fd0b4;
+}
+.swatch.noise {
+  background: #a89c8e;
+}
+.notice {
+  background: #ffe34d;
+  color: #14330f;
+  border: 0;
+  font-weight: 700;
+}
+.tooltip {
+  background: #fffef7;
+  color: #14330f;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 650;
+}
+dialog {
+  background: #fffef7;
+  border: 0;
+  border-radius: 18px;
+  color: #14330f;
+}
+code {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.badge {
+  background: #e9f3dc;
+  color: #14330f;
+  border: 0;
+  font-weight: 700;
+}
+.section-heading span,
+.small,
+.gene-summary {
+  font-size: 16px;
+  color: #46603f;
+}
+.inspector-tabs button {
+  padding: 9px 16px;
+}
+.inspector-tabs button[aria-pressed="true"],
+.segmented button[aria-pressed="true"] {
+  background: #14330f;
+  color: #fff;
+}
+.gene-control button {
+  white-space: nowrap;
 }

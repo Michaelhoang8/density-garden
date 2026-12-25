@@ -18,6 +18,6 @@ The current [10x matrix documentation](https://www.10xgenomics.com/support/softw
 
 Python requirements are exact versions in [requirements.txt](../requirements.txt). Actual reports record Python, NumPy, SciPy, scikit-learn and platform. The Docker base is pinned by immutable digest; installed Debian JRE packages are recorded by the image ID rather than asserted bit-for-bit rebuildable forever from moving apt repositories. The workflow runner is the exact [official Nextflow 26.10.0 standalone release](https://github.com/nextflow-io/nextflow/releases/tag/v26.10.0), SHA-256 `c6e54be98b86b67d9f4fe994c2d87748d2de3c70bbcac2e594dd9ccdc78fb72b`. Network access is disabled during the four qualification runs; dependency installation/download is a separate preparation step.
 
-Fonts are Onest and Azeret Mono from the official Google Fonts repository, under the SIL Open Font License. [Exact font URLs and hashes](../web/fonts/sources.json) and both licence files are retained. Source archives, fonts, licences and browser downloads use byte-preserving Git attributes.
+Fonts are Sansita Swashed and Hanken Grotesk from [Fontsource](https://fontsource.org), under the SIL Open Font License. Their licences are beside them in `blood/page/`.
 
 All corruption, boundary, ambiguous-border and cancellation fixtures are authored tests, separate from the original donor data. No artificial counts are mixed into the published study.

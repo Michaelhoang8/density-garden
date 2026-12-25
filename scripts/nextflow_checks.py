@@ -27,8 +27,8 @@ def main() -> None:
     args = parser.parse_args()
     run = ROOT / ".runtime" / ("nextflow-check-" + uuid.uuid4().hex[:12])
     run.mkdir(parents=True)
-    evidence = ROOT / "evidence"
-    evidence.mkdir(exist_ok=True)
+    evidence = ROOT / ".runtime/nextflow"
+    evidence.mkdir(parents=True, exist_ok=True)
     results = []
     accepted_hash = None
     for label, extra in [

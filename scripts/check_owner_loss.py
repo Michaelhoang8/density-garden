@@ -116,7 +116,7 @@ def check() -> dict:
 
 if __name__ == "__main__":
     result = check()
-    output = ROOT / "evidence/owner-loss.json"
+    output = ROOT / ".runtime/owner-loss.json"
     output.parent.mkdir(exist_ok=True)
     output.write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n"

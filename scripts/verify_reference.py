@@ -359,7 +359,7 @@ def main():
     )
     parser.add_argument("--csv", type=Path)
     parser.add_argument(
-        "--output", type=Path, default=ROOT / "evidence/independent-reconciliation.json"
+        "--output", type=Path, default=ROOT / ".runtime/independent-check.json"
     )
     args = parser.parse_args()
     result = verify(args.study, args.csv)

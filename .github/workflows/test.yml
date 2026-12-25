@@ -1,4 +1,4 @@
-name: Verify analysis and browser workflows
+name: Checks
 on: [push, pull_request]
 permissions:
   contents: read
@@ -37,7 +37,7 @@ jobs:
           include-hidden-files: true
           path: |
             .runtime/ci-reference.json
-            evidence/owner-loss.json
+            .runtime/owner-loss.json
   nextflow:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -54,8 +54,8 @@ jobs:
         with:
           name: actual-nextflow-runs
           path: |
-            evidence/nextflow-execution.json
-            evidence/nextflow-*.tsv
+            .runtime/nextflow/nextflow-execution.json
+            .runtime/nextflow/nextflow-*.tsv
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

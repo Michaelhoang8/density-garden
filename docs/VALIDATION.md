@@ -1,15 +1,14 @@
-# Validation record
+# How it was tested
 
-The retained source is verified by archive/member hashes and an independently parsed 32,738 × 2,700 matrix containing 2,286,884 nonzero entries and 6,390,631 UMIs. The current [independent reconciliation](../evidence/independent-reconciliation.json) checks all source barcode QC values, selected features, PCA eigenspace, density membership and display trustworthiness. Baseline selected covariance eigenvalues differ from the independent calculation by at most about 3.84e-13; density labels/core flags/neighborhood counts agree for every retained cell.
+| What | How |
+| --- | --- |
+| Reading the file | The original archive is checked against its fingerprint. Two separate programs read it, and both have to find the same 2,286,884 counts in 32,738 genes and 2,700 cells. |
+| The numbers | `scripts/verify_reference.py` shares no code with the app. It works out the averages, the measurements and the patches again in a different way, and compares them. |
+| The garden page | Every gene count is compared with the original file. The fences at all 11 settings are compared with scikit-learn, and the ones at 7 match the saved study cell for cell. |
+| The pipeline | The same steps run in Nextflow. Running it twice reuses all six steps, changing the reach reuses five, and a damaged file stops it without touching the last good result. |
+| Losing its owner | If the app is killed in the middle of a run, the worker it started has to stop by itself. |
+| In the browser | A cell is looked up, a gene is searched, a new run is started and a bad one is refused, at desktop and phone width. |
 
-The [Nextflow execution record](../evidence/nextflow-execution.json) contains actual cold execution, six-task cached replay, a radius-only change with five cached tasks, and failed corrupted-source ingestion with previous output retained. Trace TSVs record each task's status. These runs used an owned two-core, 1,400 MiB container with networking disabled.
+## What this doesn’t show
 
-The [owner-loss drill](../evidence/owner-loss.json) kills an actual test supervisor and observes termination of its controlled child using the service's private-pipe guard. It is separate from the real-analysis cancellation and QC-failure HTTP/service tests. It does not simulate power loss.
-
-Tests cover exact integer lexemes, duplicate matrix coordinates, archive links/paths, QC boundaries, zero counts, feature scaling, independent PCA eigenvalues, inclusive density radii, ambiguous borders, unavailable k-distances, seeded dense-graph comparisons, stage source drift, missing/subset inventories, mismatched settings, artifact corruption, null manifests, Host/Origin/JSON bounds, absolute drip deadlines, true GET/HEAD lengths, transformed legacy routes, source-bound CSVs, idempotent analysis, actual child cancellation/reaping and failed QC retention. Independent-verifier mutations alter counts, feature selection, PCA scores, labels, display coordinates and parent links; the unchanged sorted-key JSON download roundtrip must pass.
-
-The final local run passed 23 Python tests and nine JavaScript tests. The seven original Node DBSCAN tests remain intact, including 300 generated-cloud comparisons against an all-pairs oracle. Two plot utility tests are additional. The original Python static-server test retains its behavior (formatting only changed). [Local command evidence](../evidence/local-checks.json) records final commands, hashes and results; hosted CI status is a separate publication-time fact.
-
-The numerical peer review distinguishes source inspection plus execution of the independently implemented verifier from new training or workflow execution. The ownership peer review is source-only. Neither is presented as a second independent biological analysis.
-
-Eleven actual UI screenshots and downloaded study/cohort receipts are embedded in the README. [Browser-export reconciliation](../evidence/browser-export-verification.json) checks the study against the original count archive and the immutable accepted study directory, all 606 cluster-2 rows and all 57 mitochondrial-fraction exclusions. There is no database or simulated dataset behind these exports. [The browser-session record](../evidence/browser-session.json) includes the actual radius-9 cancelled job, a subsequent process snapshot with no matching child, and exactly two accepted current-method studies. Earlier UI defects (text decoding and downloaded receipt-key ordering) were corrected before final evidence.
+Matching numbers mean the maths is right. They don’t prove that the patches are real kinds of cells, or that another person’s blood would look the same.

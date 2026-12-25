@@ -53,14 +53,4 @@ python scripts/verify_reference.py
 python scripts/check_owner_loss.py
 ```
 
-For an actual browser export:
-
-```sh
-python scripts/verify_reference.py evidence/browser-radius-study.json --csv evidence/browser-cluster-2.csv --output evidence/browser-cluster-verification.json
-```
-
-With the original local review workspace still available, `python scripts/verify_browser.py --state .runtime/review` also compares the downloaded JSON with the exact accepted directory and requires both complete named cohorts. This check intentionally needs the local accepted artifact; the raw-source numerical verifier above works from the committed downloads alone.
-
-`python scripts/validate.py` retains actual command results and LF source hashes. Install Ruff 0.14.6 separately and pass `--ruff <executable>` to include formatting/lint checks. `python scripts/finalize_evidence.py` inventories existing files, checks local Markdown links and records the original captured JPEG dimensions/hashes; it does not create screenshots. It requires the successful retained local-check record.
-
-`scripts/browser_checks.py` is the hosted Chromium smoke suite, pinned to Playwright 1.58.0 on Ubuntu 24.04. Local screenshots in this repository come from the running app through the root browser session; they are not render mocks. CI browser execution is reported separately from those manual workflows.
+`scripts/browser_checks.py` runs the app in Chromium on GitHub, from looking up a cell to starting a new run.

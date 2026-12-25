@@ -2,8 +2,6 @@
 
 An interactive DBSCAN workbench for synthetic 2D point clouds. Inspect inclusive neighborhoods, core components, ambiguous border assignments, radius sensitivity, and a sorted neighborhood-distance profile. Add and remove points, undo edits, and export reproducible studies and evidence.
 
-![Workbench](workbench.png)
-
 ## Interface
 
 The point cloud sits between density controls and a selected-point inspector. Coordinate guides show the plot scale, while invisible larger targets make points easier to select. Keyboard selection preserves focus as neighborhoods redraw. Radius comparisons, distance profiles, and evidence exports open in Analysis; mobile controls stack above a square plot.
@@ -25,8 +23,6 @@ The default deterministic 100-point example has two dense islands and six distan
 Select a point on the plot or in the list. Keyboard Enter/Space also selects plotted points. Its radius and neighbors are highlighted. Click empty ground or use **Add by coordinates** to insert a point. Remove the selected point, undo up to 50 changes, or apply a radius from the sensitivity table. Parameter edits take effect when **Apply** is pressed; exports describe the last applied study.
 
 **The ambiguous border** is a nine-point example with two core components. `Bridge` touches one core point from each component, but is not itself core. It has two candidate clusters and does not join the components. The default assignment chooses the first component.
-
-![Ambiguous border](border.png)
 
 **Coincident observations** shows that different IDs at the same coordinates remain distinct observations. Three coincident points meet a threshold of three; the distant fourth point is noise.
 

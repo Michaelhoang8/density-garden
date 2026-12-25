@@ -1,8 +1,6 @@
 * text=auto eol=lf
 sources/** -text
-web/fonts/** -text
-docs/screenshots/** -text
-evidence/browser-* -text
+*.webp binary
+*.woff2 binary
+blood/page/*OFL.txt -text -whitespace
 sources/pbmc3k/CC-BY-4.0.txt -text -whitespace
-web/fonts/*OFL.txt -text -whitespace
-evidence/ci/** -text -whitespace

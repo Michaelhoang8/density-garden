@@ -8,6 +8,12 @@ const esc = (text) =>
         c
       ],
   );
+const WHY = {
+  mitochondrial_fraction: "too damaged",
+  many_genes: "maybe doubled up",
+  few_genes: "too few genes",
+  zero_umis: "empty",
+};
 const fmt = (number) => Number(number).toLocaleString("en-CA");
 let meta,
   study,
@@ -38,7 +44,7 @@ const scatter = new Scatter(
     const tip = $("tooltip");
     tip.hidden = !point;
     if (!point) return;
-    tip.innerHTML = `${esc(study.barcodes[point.id])}<br>${fmt(study.qc.total_umis[point.id])} UMIs · ${fmt(study.qc.detected_genes[point.id])} genes`;
+    tip.innerHTML = `${esc(study.barcodes[point.id])}<br>${fmt(study.qc.total_umis[point.id])} molecules, ${fmt(study.qc.detected_genes[point.id])} genes`;
     tip.style.left = `${Math.max(5, Math.min(pos.x + 14, $("scatter").clientWidth - 245))}px`;
     tip.style.top = `${Math.max(5, pos.y - 66)}px`;
   },
@@ -85,8 +91,8 @@ function dirty() {
       ),
     );
   $("draft-state").textContent = changed
-    ? "Draft parameters · plot remains the accepted study"
-    : "Accepted parameters";
+    ? "Changed. Run it to see the new picture."
+    : "These settings made the picture";
   $("draft-state").classList.toggle("changed", changed);
 }
 function details(open) {
@@ -110,7 +116,7 @@ function renderMetadata() {
   $("study-select").innerHTML = meta.studies
     .map(
       (x, i) =>
-        `<option value="${x.run_id}">${i === 0 ? "Baseline" : "Study " + (i + 1)} · ε ${x.settings.epsilon} · ${fmt(x.accepted)} cells</option>`,
+        `<option value="${x.run_id}">${i === 0 ? "The first one" : "Try " + (i + 1)}: reach ${x.settings.epsilon}, ${fmt(x.accepted)} cells</option>`,
     )
     .join("");
   $("study-select").value = previous;
@@ -149,15 +155,15 @@ async function loadStudy(id) {
 function renderStudy() {
   const n = study.qc.accepted.length;
   $("population").textContent =
-    `${fmt(n)} retained / ${fmt(study.barcodes.length)} source barcodes`;
-  $("qc-summary").textContent = `${study.qc.excluded} excluded`;
+    `${fmt(n)} of ${fmt(study.barcodes.length)} cells`;
+  $("qc-summary").textContent = `${study.qc.excluded} left out`;
   $("variance-note").textContent =
-    `${(100 * study.pca.explained_variance_ratio.reduce((a, b) => a + b, 0)).toFixed(1)}% of selected-gene variance retained. Unwhitened scores.`;
+    `${(100 * study.pca.explained_variance_ratio.reduce((a, b) => a + b, 0)).toFixed(1)}% of the differences between cells are kept.`;
   $("exclusions").innerHTML = Object.entries(study.qc.exclusion_counts)
     .filter(([, n]) => n)
     .map(
       ([reason, n]) =>
-        `<button type="button" data-reason="${reason}">${n} ${reason.replaceAll("_", " ")}</button>`,
+        `<button type="button" data-reason="${reason}">${n} ${WHY[reason] || reason.replaceAll("_", " ")}</button>`,
     )
     .join("");
   $("exclusions")
@@ -194,10 +200,10 @@ function setView() {
     );
   $("plot-title").textContent =
     view === "qc"
-      ? "Count quality"
+      ? "Broken or doubled-up cells"
       : view === "pca"
-        ? "Principal components"
-        : "Single-cell expression";
+        ? "The first two measurements"
+        : "Every cell, every gene";
   renderPlot();
 }
 function renderPlot() {
@@ -225,9 +231,9 @@ function renderPlot() {
     let c =
       color === "cluster"
         ? i === undefined
-          ? "#ff8d98"
+          ? "#ff4b3a"
           : study.clustering.labels[i] < 0
-            ? "#71687f"
+            ? "#a89c8e"
             : PALETTE[study.clustering.labels[i] % PALETTE.length]
         : colorScale(vals[k], max);
     return { id, x: xy[0], y: xy[1], color: c };
@@ -235,31 +241,31 @@ function renderPlot() {
   scatter.set(points, selected);
   $("plot-caption").textContent =
     view === "tsne"
-      ? "t-SNE coordinates · display only"
+      ? "Cells that are alike sit close together"
       : view === "pca"
-        ? "Unwhitened PCA coordinates"
-        : `${study.qc.excluded} exclusions · thresholds use all-gene counts`;
+        ? "The two biggest differences between cells"
+        : `${study.qc.excluded} cells were left out`;
   $("axis-x").textContent =
     view === "tsne"
-      ? "t-SNE 1"
+      ? ""
       : view === "pca"
-        ? `PC1 · ${(study.pca.explained_variance_ratio[0] * 100).toFixed(1)}%`
-        : "Detected genes";
+        ? `First measurement, ${(study.pca.explained_variance_ratio[0] * 100).toFixed(1)}%`
+        : "Genes found";
   $("axis-y").textContent =
     view === "tsne"
-      ? "t-SNE 2"
+      ? ""
       : view === "pca"
-        ? `PC2 · ${(study.pca.explained_variance_ratio[1] * 100).toFixed(1)}%`
-        : "Mitochondrial UMIs (%)";
+        ? `Second measurement, ${(study.pca.explained_variance_ratio[1] * 100).toFixed(1)}%`
+        : "Signs of damage (%)";
   if (color === "cluster") {
     $("legend").innerHTML =
       study.clustering.cluster_sizes
         .map(
           (n, i) =>
-            `<button data-cluster="${i}"><span class="swatch c${i % PALETTE.length}"></span>Cluster ${i + 1} · ${fmt(n)}</button>`,
+            `<button data-cluster="${i}"><span class="swatch c${i % PALETTE.length}"></span>Patch ${i + 1}: ${fmt(n)}</button>`,
         )
         .join("") +
-      `<button data-cluster="-1"><span class="swatch noise"></span>Noise · ${fmt(study.clustering.noise)}</button>`;
+      `<button data-cluster="-1"><span class="swatch noise"></span>On their own: ${fmt(study.clustering.noise)}</button>`;
     $("legend")
       .querySelectorAll("button")
       .forEach(
@@ -277,7 +283,7 @@ function renderPlot() {
       );
   } else {
     $("legend").innerHTML =
-      `<div class="scale-legend"><span>0</span><span class="scale-bar"></span><span>${max.toFixed(2)} ${color === "expression" ? "log1p(UMIs per 10,000)" : color === "mito" ? "% mitochondrial UMIs" : "log1p(total UMIs)"}</span></div>`;
+      `<div class="scale-legend"><span>0</span><span class="scale-bar"></span><span>${max.toFixed(2)} ${color === "expression" ? "(copies per 10,000, log scale)" : color === "mito" ? "% signs of damage" : "(molecules caught, log scale)"}</span></div>`;
   }
   enable();
 }
@@ -287,14 +293,14 @@ function renderCohort() {
   const accepted = new Set(study.qc.accepted),
     passed = [...selected].filter((x) => accepted.has(x)).length;
   $("cohort-detail").textContent = selected.size
-    ? `${passed} retained, ${selected.size - passed} excluded. CSV contains source rows, QC, PCA-cluster membership and ${gene?.gene.symbol || "selected-gene"} counts.`
-    : "Select points, a cluster, or a QC exclusion.";
+    ? `${passed} in the picture, ${selected.size - passed} left out. The file has their counts, patches and ${gene?.gene.symbol || "gene"} copies.`
+    : "Click a patch, or pick an area.";
   enable();
 }
 function renderCell() {
   if (!study || focused === null) {
     $("cell-detail").innerHTML =
-      "<h2>Select a cell</h2><p>Choose a point or enter a source barcode.</p>";
+      "<h2>Pick a cell</h2><p>Click a dot, or type its code.</p>";
     return;
   }
   const i = focused,
@@ -302,30 +308,31 @@ function renderCell() {
     pass = j >= 0;
   const label = pass ? study.clustering.labels[j] : -1;
   const rows = [
-    ["Source row", i + 1],
-    ["Total UMIs", fmt(study.qc.total_umis[i])],
-    ["Detected genes", fmt(study.qc.detected_genes[i])],
-    ["Mitochondrial UMIs", fmt(study.qc.mitochondrial_umis[i])],
-    [
-      "Mitochondrial fraction",
-      study.qc.mitochondrial_percent[i].toFixed(3) + "%",
-    ],
+    ["Number in the file", i + 1],
+    ["Molecules caught", fmt(study.qc.total_umis[i])],
+    ["Genes found", fmt(study.qc.detected_genes[i])],
+    ["Damage molecules", fmt(study.qc.mitochondrial_umis[i])],
+    ["Signs of damage", study.qc.mitochondrial_percent[i].toFixed(3) + "%"],
   ];
   if (pass)
     rows.push(
-      ["PCA neighbors", study.clustering.neighbor_counts[j]],
+      ["Neighbours", study.clustering.neighbor_counts[j]],
       [
-        "Density role",
-        label < 0 ? "noise" : study.clustering.core[j] ? "core" : "border",
+        "Place in the patch",
+        label < 0
+          ? "on its own"
+          : study.clustering.core[j]
+            ? "inside"
+            : "at the edge",
       ],
       [
-        "Candidate clusters",
+        "Patches it touches",
         study.clustering.candidate_clusters[j].map((x) => x + 1).join(", ") ||
           "none",
       ],
     );
   $("cell-detail").innerHTML =
-    `<h2>${esc(study.barcodes[i])}</h2><span class="badge">${pass ? (label < 0 ? "Retained · density noise" : `Retained · cluster ${label + 1}`) : "Excluded from analysis"}</span><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${!pass ? `<p>${esc(study.qc.exclusion_reasons[i].join(", ").replaceAll("_", " "))}</p>` : ""}${gene ? `<h2>${esc(gene.gene.symbol)} <span class="muted">${esc(gene.gene.id)}</span></h2><div class="gene-value">${gene.raw_umis[i]} <span>UMIs</span></div><p>${gene.log_normalized[i].toFixed(6)} log1p(UMIs per 10,000). Raw zero means not detected in this matrix; it does not establish biological absence.</p>` : ""}`;
+    `<h2>${esc(study.barcodes[i])}</h2><span class="badge">${pass ? (label < 0 ? "On its own" : `In patch ${label + 1}`) : "Left out"}</span><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${!pass ? `<p>${esc(study.qc.exclusion_reasons[i].map((r) => WHY[r] || r).join(", "))}</p>` : ""}${gene ? `<h2>${esc(gene.gene.symbol)} <span class="muted">${esc(gene.gene.id)}</span></h2><div class="gene-value">${gene.raw_umis[i]} <span>copies</span></div><p>Zero means the machine didn’t catch any. The gene may still be on.</p>` : ""}`;
 }
 async function chooseGene(query) {
   const ticket = ++geneEpoch,
@@ -333,7 +340,7 @@ async function chooseGene(query) {
   if (!run) return;
   const hits = await api(`/api/genes?q=${encodeURIComponent(query)}`);
   if (ticket !== geneEpoch || study?.run_id !== run) return;
-  if (!hits.length) throw new Error("No matching gene symbol or Ensembl ID");
+  if (!hits.length) throw new Error("No gene by that name");
   await loadGene(hits[0], ticket, run);
 }
 async function loadGene(item, ticket = ++geneEpoch, run = study.run_id) {
@@ -343,7 +350,7 @@ async function loadGene(item, ticket = ++geneEpoch, run = study.run_id) {
   $("gene-query").value = item.symbol;
   $("gene-results").hidden = true;
   $("gene-summary").innerHTML =
-    `<strong>${esc(item.symbol)}</strong> · ${esc(item.id)}<br>Detected in ${fmt(result.detected_accepted)} / ${fmt(result.accepted)} retained cells`;
+    `<strong>${esc(item.symbol)}</strong> (${esc(item.id)})<br>Found in ${fmt(result.detected_accepted)} of ${fmt(result.accepted)} cells`;
   renderPlot();
   renderCell();
   renderCohort();
@@ -378,7 +385,7 @@ async function poll() {
     if (!job || job.id !== jobId) return;
     if (job.state === "running") {
       $("progress-text").textContent =
-        `Running ${job.phase} · previous accepted plot retained`;
+        "Working. The last picture stays until this one’s done.";
       document
         .querySelectorAll("[data-phase]")
         .forEach((x) =>
@@ -395,7 +402,7 @@ async function poll() {
         renderMetadata();
         await loadStudy(job.run_id);
         notice(
-          "Analysis accepted. Its source, parameters and implementation are recorded in the download.",
+          "Done. The download has the settings and the exact code it ran.",
         );
       } else {
         enable();
@@ -412,8 +419,7 @@ $("cancel-analysis").onclick = async () => {
   if (!jobId) return;
   try {
     await post("/api/cancel", { job_id: jobId });
-    $("progress-text").textContent =
-      "Cancellation requested; waiting for owned process cleanup";
+    $("progress-text").textContent = "Stopping.";
   } catch (error) {
     notice(error.message);
   }
@@ -450,7 +456,7 @@ $("gene-form").onsubmit = async (event) => {
       `/api/genes?q=${encodeURIComponent($("gene-query").value)}`,
     );
     if (ticket !== geneEpoch || run !== study.run_id) return;
-    if (!hits.length) throw new Error("No matching gene");
+    if (!hits.length) throw new Error("No gene by that name");
     $("gene-results").innerHTML = hits
       .map(
         (x) =>
@@ -484,7 +490,7 @@ $("barcode-form").onsubmit = (event) => {
   const q = $("barcode-query").value.trim();
   let i = /^[0-9]+$/.test(q) ? Number(q) - 1 : study.barcodes.indexOf(q);
   if (!Number.isInteger(i) || i < 0 || i >= study.barcodes.length) {
-    notice("Barcode or source row not found");
+    notice("No cell with that code or number");
     return;
   }
   notice();
@@ -527,7 +533,14 @@ $("source-open").onclick = () => {
   if (!meta || !study) return;
   const m = meta.source;
   $("source-content").innerHTML =
-    `<p><strong>${esc(m.dataset)}</strong> · ${esc(m.publisher)} · Cell Ranger ${esc(m.cell_ranger)}</p><dl><dt>Matrix</dt><dd>${fmt(study.source.genes)} genes × ${fmt(study.source.barcodes)} cell-associated barcodes · ${fmt(study.source.nonzeros)} nonzero entries · ${fmt(study.source.total_umis)} UMIs</dd><dt>Published / cohort</dt><dd>${esc(m.published)} · one healthy donor · hg19</dd><dt>Source SHA-256</dt><dd><code>${esc(m.archive.sha256)}</code></dd><dt>Study identity</dt><dd><code>${study.run_id}</code></dd></dl><p>${esc(m.attribution)} <a href="${esc(m.page)}" target="_blank" rel="noreferrer">Publisher dataset</a> · <a href="${esc(m.license_url)}" target="_blank" rel="noreferrer">License</a></p><h3>Counts and exclusions</h3><p>Original nonzero values are verified as exact positive integers. The publisher already selected cell-associated barcodes. Our separate QC keeps the declared gene-count range and mitochondrial fraction, with every excluded source row retained in the report. Mitochondrial genes are the ${study.qc.mitochondrial_gene_indices.length} source symbols beginning MT-.</p><h3>Normalization and PCA</h3><p>${esc(study.features.selection)} ${esc(study.features.scaling)} Full SVD produces ${study.settings.components} unwhitened components. Library denominators include all source genes, including mitochondrial genes.</p><h3>Clustering and display</h3><p>${esc(study.clustering.border_policy)} t-SNE uses seed743, perplexity30 and750 iterations on the same PCA scores. It is not the clustering space. Observed neighborhood trustworthiness at k15: ${study.display.summary.trustworthiness_k15.toFixed(4)}; this is not biological validation.</p><h3>Limits</h3><ul>${study.limits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    `<p>These cells came from one healthy person’s blood. ${esc(m.publisher)} counted the molecules in each one and published the counts on ${esc(m.published)}. <a href="${esc(m.page)}" target="_blank" rel="noreferrer">See the original</a> (<a href="${esc(m.license_url)}" target="_blank" rel="noreferrer">CC BY 4.0</a>).</p>
+    <p>That’s ${fmt(study.source.genes)} genes in ${fmt(study.source.barcodes)} cells, and ${fmt(study.source.total_umis)} molecules in all.</p>
+    <h3>1. Leave out broken cells</h3><p>Too few genes means an empty droplet. Too many can mean two cells stuck together. Lots of molecules from ${study.qc.mitochondrial_gene_indices.length} certain genes means the cell was falling apart.</p>
+    <h3>2. Make it fair</h3><p>The machine catches more from some cells than others, so counts are turned into copies per 10,000. Then it keeps the ${fmt(study.selected_genes.length)} genes that differ most from cell to cell.</p>
+    <h3>3. Boil it down</h3><p>Those genes become ${study.settings.components} measurements that hold most of the difference between cells (this is called PCA).</p>
+    <h3>4. Find the patches</h3><p>A cell with enough neighbours close by is inside a patch (this is called DBSCAN). It uses all ${study.settings.components} measurements. The map is a separate flat drawing of the same thing (t-SNE), so don’t read much into the gaps.</p>
+    <h3>What it can’t tell you</h3><p>It’s one person, and the patches don’t come with names. It can’t say anything about anyone’s health.</p>
+    <p>File fingerprint: <code>${esc(m.archive.sha256)}</code><br>Result: <code>${study.run_id}</code></p>`;
   $("source-dialog").showModal();
 };
 $("features-open").onclick = () => {
@@ -563,7 +576,7 @@ async function boot() {
       poll();
     }
   } catch (error) {
-    notice(`Initialization failed: ${error.message}`);
+    notice(`It couldn’t start: ${error.message}`);
     enable();
   }
 }

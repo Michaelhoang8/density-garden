@@ -18,7 +18,12 @@ MIME = {
     ".js": "text/javascript",
     ".ttf": "font/ttf",
     ".json": "application/json",
+    ".woff2": "font/woff2",
 }
+BLOOD = "/blood/"
+SAME_ORIGIN = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+# The garden page is one closed file: its own script, fonts and cells, and no way to talk to anything.
+ONE_FILE = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; frame-ancestors 'none'"
 
 
 class Server(ThreadingHTTPServer):
@@ -79,7 +84,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+            ONE_FILE if urlsplit(self.path).path == BLOOD else SAME_ORIGIN,
         )
         if filename:
             self.send_header(
@@ -184,6 +189,14 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Content-Length", "0")
                 self.end_headers()
                 return
+            garden = {
+                BLOOD: "index.html",
+                "/blood/page/Sansita.woff2": "page/Sansita.woff2",
+                "/blood/page/Hanken.woff2": "page/Hanken.woff2",
+            }
+            if path in garden:
+                file = ROOT / "blood" / garden[path]
+                return self.send(200, file.read_bytes(), MIME[file.suffix])
             legacy = {
                 "/legacy/": "index.html",
                 **{
@@ -213,10 +226,6 @@ class Handler(BaseHTTPRequestHandler):
                 "/plot.js": "plot.js",
                 "/style.css": "style.css",
                 "/legacy-theme.css": "legacy-theme.css",
-                **{
-                    f"/fonts/{name}": "fonts/" + name
-                    for name in ["onest.ttf", "azeret-mono.ttf"]
-                },
             }
             if path not in allowed:
                 raise KeyError("Resource not found")

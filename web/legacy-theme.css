@@ -1,29 +1,31 @@
 @font-face {
-  font-family: Onest;
-  src: url("/fonts/onest.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "Sansita";
+  src: url("/blood/page/Sansita.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
 }
 @font-face {
-  font-family: "Azeret Mono";
-  src: url("/fonts/azeret-mono.ttf") format("truetype");
+  font-family: "Hanken";
+  src: url("/blood/page/Hanken.woff2") format("woff2");
   font-weight: 100 900;
+  font-display: swap;
 }
 :root {
-  color-scheme: dark;
-  --bg: #111016;
-  --surface: #1c1a23;
-  --ink: #f1edf8;
-  --muted: #c1b8cd;
-  --border: #51485e;
-  --accent: #bca6ff;
-  --panel: #1c1a23;
-  --line: #51485e;
+  color-scheme: light;
+  --bg: #fffef7;
+  --surface: #fffef7;
+  --ink: #14330f;
+  --muted: #46603f;
+  --border: #a9bd96;
+  --accent: #2f7a2b;
+  --panel: #fffef7;
+  --line: #a9bd96;
 }
 html,
 body {
-  background: #111016 !important;
-  color: #f1edf8 !important;
-  font-family: Onest, sans-serif !important;
+  background: #fffef7 !important;
+  color: #14330f !important;
+  font-family: Hanken, sans-serif, sans-serif !important;
 }
 h1,
 h2,
@@ -32,7 +34,7 @@ button,
 input,
 select,
 textarea {
-  font-family: Onest, sans-serif !important;
+  font-family: Hanken, sans-serif, sans-serif !important;
 }
 p,
 label,
@@ -41,7 +43,7 @@ input,
 select,
 textarea,
 summary {
-  font-size: 14px;
+  font-size: 16.8px;
 }
 header,
 footer,
@@ -51,54 +53,54 @@ article,
 .card,
 .panel,
 .toolbar {
-  background-color: #1c1a23 !important;
-  color: #f1edf8 !important;
-  border-color: #51485e !important;
+  background-color: #fffef7 !important;
+  color: #14330f !important;
+  border-color: #a9bd96 !important;
 }
 input,
 select,
 textarea {
-  background: #111016 !important;
-  color: #f1edf8 !important;
-  border-color: #655974 !important;
+  background: #fffef7 !important;
+  color: #14330f !important;
+  border-color: #a9bd96 !important;
 }
 button {
-  background: #342b43 !important;
-  color: #f1edf8 !important;
-  border-color: #655974 !important;
+  background: #e9f3dc !important;
+  color: #14330f !important;
+  border-color: #a9bd96 !important;
 }
 a {
-  color: #d2bdff !important;
+  color: #2f7a2b !important;
 }
 small,
 .muted,
 .eyebrow,
 .hint,
 .subtitle {
-  color: #c1b8cd !important;
+  color: #46603f !important;
 }
 svg text {
-  fill: #e5ddf0;
+  fill: #14330f;
 }
 code,
 pre {
-  font-family: "Azeret Mono", monospace;
-  color: #e5ddf0;
+  font-family: Hanken, sans-serif;
+  color: #14330f;
 }
 
 body {
-  font-size: 16px !important;
+  font-size: 18.5px !important;
 }
 .control-panel,
 dialog {
-  background: #1c1a23 !important;
-  color: #f1edf8 !important;
-  border-color: #51485e !important;
+  background: #fffef7 !important;
+  color: #14330f !important;
+  border-color: #a9bd96 !important;
 }
 #summary b,
 #inspection h2 {
-  color: #e2d4fb !important;
-  font-family: "Azeret Mono", monospace !important;
+  color: #2f7a2b !important;
+  font-family: Hanken, sans-serif !important;
 }
 .legend,
 .hint,
@@ -106,8 +108,18 @@ dialog {
 #summary p,
 #inspection p,
 aside summary {
-  font-size: 12px !important;
+  font-size: 15px !important;
 }
 .control-panel h2 {
-  font-size: 14px !important;
+  font-size: 16.8px !important;
+}
+
+html,
+body {
+  background: #fffef7;
+}
+h1,
+h2,
+h3 {
+  font-family: Sansita, serif !important;
 }

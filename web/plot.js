@@ -1,10 +1,10 @@
 export const PALETTE = [
-  "#b5a1f5",
-  "#f5bc80",
-  "#8bd6cb",
-  "#ed9abf",
-  "#a9c885",
-  "#87bceb",
+  "#4f8dff",
+  "#ffb52e",
+  "#ff6fb5",
+  "#ff4b3a",
+  "#c9a2ff",
+  "#3fd0b4",
   "#e2d780",
   "#c6a499",
 ];
@@ -21,9 +21,9 @@ export function bounds(points) {
 }
 export function colorScale(value, max) {
   const t = Math.max(0, Math.min(1, max > 0 ? value / max : 0));
-  const lo = [65, 48, 82],
-    mid = [160, 101, 164],
-    hi = [255, 223, 139];
+  const lo = [77, 127, 60],
+    mid = [255, 159, 90],
+    hi = [255, 227, 77];
   const a = t < 0.5 ? lo : mid,
     b = t < 0.5 ? mid : hi,
     f = t < 0.5 ? t * 2 : (t - 0.5) * 2;
@@ -127,15 +127,15 @@ export class Scatter {
         left + 8 + ((value - b.x0) / rangeX) * (right - left - 16),
       y = (value) =>
         bottom - 8 - ((value - b.y0) / rangeY) * (bottom - top - 16);
-    c.strokeStyle = "#35303e";
+    c.strokeStyle = "#7a6250";
     c.lineWidth = 1;
     c.beginPath();
     c.moveTo(left, top);
     c.lineTo(left, bottom);
     c.lineTo(right, bottom);
     c.stroke();
-    c.font = '12px "Azeret Mono"';
-    c.fillStyle = "#aaa2b7";
+    c.font = "600 14px Hanken";
+    c.fillStyle = "#fffef7";
     for (let i = 0; i < 5; i++) {
       const vx = b.x0 + (rangeX * i) / 4,
         vy = b.y0 + (rangeY * i) / 4;
@@ -143,7 +143,7 @@ export class Scatter {
       c.fillText(vx.toFixed(Math.abs(vx) < 100 ? 1 : 0), x(vx), bottom + 19);
       c.textAlign = "right";
       c.fillText(vy.toFixed(Math.abs(vy) < 100 ? 1 : 0), left - 7, y(vy) + 4);
-      c.strokeStyle = "#24212b";
+      c.strokeStyle = "#4a3628";
       c.beginPath();
       c.moveTo(left, y(vy));
       c.lineTo(right, y(vy));
@@ -160,10 +160,10 @@ export class Scatter {
       c.globalAlpha = hasSelection && !selected ? 0.17 : 1;
       c.fillStyle = p.color;
       c.beginPath();
-      c.arc(p.px, p.py, selected ? 3.8 : 2.3, 0, Math.PI * 2);
+      c.arc(p.px, p.py, selected ? 4.6 : 3.1, 0, Math.PI * 2);
       c.fill();
       if (selected) {
-        c.strokeStyle = "#f6efb4";
+        c.strokeStyle = "#ffffff";
         c.lineWidth = 0.7;
         c.stroke();
       }
@@ -171,8 +171,8 @@ export class Scatter {
     c.globalAlpha = 1;
     if (this.drag) {
       const { a, b } = this.drag;
-      c.fillStyle = "#bca6ff20";
-      c.strokeStyle = "#dccbff";
+      c.fillStyle = "#ffffff30";
+      c.strokeStyle = "#ffffff";
       c.setLineDash([4, 3]);
       c.fillRect(a.x, a.y, b.x - a.x, b.y - a.y);
       c.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y);
